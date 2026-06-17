@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>페이지를 찾을 수 없습니다 | WOONIVERSE TOOLS</title>
+<script>
+(function(){
+  var path = location.pathname;
+  if (path.endsWith('.php')) {
+    location.replace(path.replace(/\.php$/, '.html') + location.search + location.hash);
+  }
+})();
+</script>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<main class="page-main" style="max-width:760px;margin:60px auto;padding:24px">
+  <div class="tool-panel">
+    <div class="tool-header">
+      <h1>페이지를 찾을 수 없습니다</h1>
+      <p>주소가 바뀌었거나 파일이 이동되었습니다.</p>
+    </div>
+    <a class="btn" href="index.html">홈으로 이동</a>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,2499 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>택배 일괄폼 생성기 | WOONIVERSE TOOLS</title>
+<meta content="쇼핑몰 주문 엑셀을 업로드해 받는사람, 전화번호, 주소 기준으로 묶고 상품명/옵션/수량을 정리해 택배 일괄폼 XLSX를 생성하는 무료 웹 도구입니다." name="description"/>
+<meta content="택배 일괄폼 생성기, 엑셀 택배폼, 주문 엑셀 변환, 배송 일괄폼, 상품 옵션 수량 정리, XLSX 다운로드" name="keywords"/>
+<meta content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" name="robots"/>
+
+<meta content="website" property="og:type"/>
+<meta content="WOONIVERSE TOOLS" property="og:site_name"/>
+<meta content="택배 일괄폼 생성기 | WOONIVERSE TOOLS" property="og:title"/>
+<meta content="쇼핑몰 주문 엑셀을 업로드해 받는사람, 전화번호, 주소 기준으로 묶고 상품명/옵션/수량을 정리해 택배 일괄폼 XLSX를 생성하는 무료 웹 도구입니다." property="og:description"/>
+
+<meta content="summary" name="twitter:card"/>
+<meta content="택배 일괄폼 생성기 | WOONIVERSE TOOLS" name="twitter:title"/>
+<meta content="쇼핑몰 주문 엑셀을 업로드해 받는사람, 전화번호, 주소 기준으로 묶고 상품명/옵션/수량을 정리해 택배 일괄폼 XLSX를 생성하는 무료 웹 도구입니다." name="twitter:description"/>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4564147296601286"></script>
+<link href="../assets/css/style.css" rel="stylesheet"/>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WD7Z8QWR');</script>
+<!-- End Google Tag Manager -->
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-9MPL8Q9FFX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9MPL8Q9FFX');
+</script>
+<script>
+    window.WoolToolCommon = window.WoolToolCommon || {
+        copyText: function (value) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                return navigator.clipboard.writeText(String(value));
+            }
+            var ta = document.createElement('textarea');
+            ta.value = String(value);
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+            return Promise.resolve();
+        },
+        downloadDataUrl: function (filename, dataUrl) {
+            var a = document.createElement('a');
+            a.href = dataUrl;
+            a.download = filename;
+            a.click();
+        },
+        downloadBlob: function (filename, blob) {
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        },
+        setMessage: function (element, type, text) {
+            if (!element) return;
+            element.className = 'notice ' + (type || '');
+            element.textContent = text;
+            element.classList.remove('hidden');
+        },
+        clearMessage: function (element) {
+            if (!element) return;
+            element.className = 'notice hidden';
+            element.textContent = '';
+        },
+        sanitizeFilename: function (name) {
+            return String(name || 'item')
+                .replace(/[\/:*?"<>|]+/g, '-')
+                .replace(/\s+/g, '_')
+                .replace(/_+/g, '_')
+                .replace(/^[_\-.]+|[_\-.]+$/g, '') || 'item';
+        }
+    };
+    </script>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4516963852465500"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"WOONIVERSE TOOLS","url":"https://wooniverse950518.github.io/tools/","inLanguage":"ko-KR","description":"WOONIVERSE TOOLS는 바코드 생성기, QR 코드 생성기, PDF 병합, 이미지 압축, 계산기 등 개발, 일상, 실무에 바로 쓰는 무료 웹 도구 모음입니다."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"택배 일괄폼 생성기","url":"https://wooniverse950518.github.io/tools/tools/deliverymapping.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript and a modern web browser","inLanguage":"ko-KR","description":"택배 일괄폼 생성기 - 주문 엑셀을 묶음 배송 기준으로 정리하고 택배 일괄폼 XLSX로 변환. 설치 없이 브라우저에서 바로 사용하는 무료 실무/업무도구입니다.","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WOONIVERSE TOOLS","item":"https://wooniverse950518.github.io/tools/"},{"@type":"ListItem","position":2,"name":"실무/업무도구","item":"https://wooniverse950518.github.io/tools/"},{"@type":"ListItem","position":3,"name":"택배 일괄폼 생성기","item":"https://wooniverse950518.github.io/tools/tools/deliverymapping.html"}]}</script>
+</head>
+<body class="" data-tool-slug="deliverymapping">
+<div class="site-shell">
+<header class="topbar">
+<div class="topbar__inner">
+<a aria-label="WOONIVERSE TOOLS 홈" class="brand" href="../index.html">
+<span class="brand__mark">W</span>
+<strong class="brand__text">WOONIVERSE TOOLS</strong>
+</a>
+<nav aria-label="상단 메뉴" class="gnb">
+<div class="gnb-item gnb-item--home">
+<a class="gnb-link" href="../index.html">홈</a>
+</div>
+<div class="gnb-item">
+<button aria-controls="menu-dev" aria-expanded="false" class="gnb-trigger" data-menu-toggle="dev" type="button">
+                            개발도구                        </button>
+<div class="gnb-dropdown" id="menu-dev">
+<div class="gnb-dropdown__inner">
+<a class="gnb-dropdown__link" href="../tools/base64.html">
+<strong>Base64 인코더/디코더</strong>
+<span>텍스트 Base64 인코딩 및 디코딩</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/urlencode.html">
+<strong>URL 인코더/디코더</strong>
+<span>URL 문자열 인코딩과 디코딩</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/jsonformatter.html">
+<strong>JSON 포맷터</strong>
+<span>JSON 정렬, 압축, 유효성 검사</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/uuidgen.html">
+<strong>UUID 생성기</strong>
+<span>UUID v4 여러 개 생성</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/hashgen.html">
+<strong>해시 생성기</strong>
+<span>MD5, SHA-1, SHA-256, SHA-512 해시 생성</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/colorconvert.html">
+<strong>색상 변환기</strong>
+<span>HEX, RGB, HSL, CMYK 상호 변환</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/regextester.html">
+<strong>정규식 테스트</strong>
+<span>정규식 패턴 매칭과 치환 결과 확인</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/regexbuilder.html">
+<strong>정규식 생성기</strong>
+<span>옵션 선택으로 정규식 패턴 생성</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/htmlpreview.html">
+<strong>HTML 미리보기</strong>
+<span>HTML 코드 입력 후 즉시 렌더링</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/htmlentity.html">
+<strong>HTML 엔티티 변환기</strong>
+<span>문자열과 HTML Entity 상호 변환</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/passwordgen.html">
+<strong>비밀번호 생성기</strong>
+<span>길이와 구성 조건을 정해 비밀번호 생성</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/jwtdecode.html">
+<strong>JWT 디코더</strong>
+<span>헤더와 페이로드를 읽기 쉽게 디코딩</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/timestamputil.html">
+<strong>Unix Timestamp 변환기</strong>
+<span>Timestamp와 날짜를 상호 변환</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/sqlformatter.html">
+<strong>SQL 포맷터</strong>
+<span>SQL 줄바꿈과 정리</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/xmlformatter.html">
+<strong>XML 포맷터</strong>
+<span>XML 정렬과 압축</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/yamlformatter.html">
+<strong>YAML 포맷터</strong>
+<span>YAML 정렬과 JSON 변환</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/queryparser.html">
+<strong>URL Query 파서</strong>
+<span>쿼리스트링을 키-값 목록으로 분해</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/useragent.html">
+<strong>User-Agent 분석기</strong>
+<span>브라우저와 운영체제 문자열 분석</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/cssgenerator.html">
+<strong>CSS 그림자/그라디언트 생성기</strong>
+<span>box-shadow와 gradient CSS 생성</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/codeformatter.html">
+<strong>코드정렬</strong>
+<span>HTML, CSS, JavaScript, SQL, JSON, XML 코드를 읽기 쉽게 정렬합니다.</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/obfuscator.html">
+<strong>코드 난독화 도구</strong>
+<span>HTML, JavaScript, CSS, PHP 코드를 붙여넣고 난독화합니다.</span>
+</a>
+</div>
+</div>
+</div>
+<div class="gnb-item">
+<button aria-controls="menu-life" aria-expanded="false" class="gnb-trigger" data-menu-toggle="life" type="button">
+                            일상도구                        </button>
+<div class="gnb-dropdown" id="menu-life">
+<div class="gnb-dropdown__inner">
+<a class="gnb-dropdown__link" href="../tools/unitconvert.html">
+<strong>단위 변환기</strong>
+<span>길이 단위를 mm, cm, m, inch, ft로 변환</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/datecalc.html">
+<strong>날짜 계산기</strong>
+<span>기간 차이와 날짜 더하기/빼기 계산</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/ddaycalc.html">
+<strong>디데이 계산기</strong>
+<span>오늘 기준 남은 일수와 지난 일수 계산</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/bmicalc.html">
+<strong>BMI 계산기</strong>
+<span>키와 몸무게 기준 BMI 계산</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/memo.html">
+<strong>메모장</strong>
+<span>브라우저에 자동 저장되는 간단 메모</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/trackinglinks.html">
+<strong>택배조회</strong>
+<span>택배사 선택 후 송장번호로 바로 배송조회</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/myip.html">
+<strong>내 아이피 조회</strong>
+<span>현재 접속 기준 IP와 전달 헤더 확인</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/addresscleaner.html">
+<strong>우편번호/주소 정리</strong>
+<span>우편번호와 주소 텍스트 정리</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/addresseng.html">
+<strong>주소 영문변환</strong>
+<span>국문 주소를 영문 표기 참고용으로 변환</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/randompicker.html">
+<strong>랜덤 추첨기</strong>
+<span>항목 목록에서 무작위 추첨</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/lotto.html">
+<strong>랜덤 로또 번호 생성</strong>
+<span>중복 없는 로또 번호 세트 생성</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/textcleaner.html">
+<strong>텍스트 줄바꿈 정리기</strong>
+<span>공백, 빈 줄, 중복 줄 정리</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/spellcheck.html">
+<strong>맞춤법 검사기</strong>
+<span>검사 결과를 바로 적용하는 내부 교정형 맞춤법 검사</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/koreandict.html">
+<strong>국어사전</strong>
+<span>국어사전 검색과 공식 사전 바로가기</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/textcompare.html">
+<strong>텍스트 비교기</strong>
+<span>두 텍스트를 줄 단위로 비교</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/charcounter.html">
+<strong>문자수/바이트 계산기</strong>
+<span>글자수, 단어수, 바이트를 계산</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/casetransform.html">
+<strong>대소문자 변환기</strong>
+<span>대문자, 소문자, 제목형으로 변환</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/linesdedupe.html">
+<strong>중복 줄 제거기</strong>
+<span>텍스트 중복 줄 제거와 정렬</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/imageresizer.html">
+<strong>이미지 리사이즈</strong>
+<span>이미지 업로드 후 크기 조절 및 저장</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/imagecompress.html">
+<strong>이미지 압축</strong>
+<span>JPG/PNG/WebP 이미지 용량 줄이기</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/webpconvert.html">
+<strong>JPG/PNG ↔ WebP 변환</strong>
+<span>이미지를 WebP 또는 PNG로 변환</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/imagecrop.html">
+<strong>이미지 크롭</strong>
+<span>이미지를 비율에 맞춰 잘라내기</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/imagetopdf.html">
+<strong>JPG/PNG to PDF</strong>
+<span>이미지를 PDF 파일로 묶어서 저장</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/pdfmerge.html">
+<strong>PDF 병합</strong>
+<span>여러 PDF를 하나로 병합</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/pdfsplit.html">
+<strong>PDF 분할</strong>
+<span>선택한 페이지 범위로 PDF 분할</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/pdfdelete.html">
+<strong>PDF 페이지 삭제</strong>
+<span>선택한 페이지를 제외한 PDF 저장</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/pdfrotate.html">
+<strong>PDF 회전</strong>
+<span>PDF 페이지를 90도 단위로 회전</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/qrreader.html">
+<strong>QR 스캔 결과 읽기</strong>
+<span>QR 이미지를 읽어 텍스트 추출</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/numberformat.html">
+<strong>숫자 포맷터</strong>
+<span>숫자, 금액, 쉼표 형식 정리</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/timecalc.html">
+<strong>시간 계산기</strong>
+<span>시작/종료/휴게시간 기준 총 시간 계산</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/filesizecalc.html">
+<strong>파일 용량 계산기</strong>
+<span>KB, MB, GB 단위 환산</span>
+</a>
+</div>
+</div>
+</div>
+<div class="gnb-item">
+<button aria-controls="menu-work" aria-expanded="false" class="gnb-trigger" data-menu-toggle="work" type="button">
+                            실무/업무도구                        </button>
+<div class="gnb-dropdown" id="menu-work">
+<div class="gnb-dropdown__inner">
+<a class="gnb-dropdown__link" href="../tools/salarycalc.html">
+<strong>연봉 계산기</strong>
+<span>연봉 기준 월 환산 금액 계산</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/monthlypaycalc.html">
+<strong>월급 계산기</strong>
+<span>시급/일급 기준 월급과 총액 계산</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/retirementcalc.html">
+<strong>퇴직금 계산기</strong>
+<span>평균임금 기준 예상 퇴직금 계산</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/overtimecalc.html">
+<strong>야근/추가수당 계산기</strong>
+<span>연장, 야간, 휴일 수당 계산</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/margincalc.html">
+<strong>마진 계산기</strong>
+<span>생산, 판매, 정산 기준 손익과 분기점 계산</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/discountcalc.html">
+<strong>할인율 계산기</strong>
+<span>정가, 할인율, 판매가 계산</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/inventorycalc.html">
+<strong>재고 입출고 계산기</strong>
+<span>입고, 출고, 현재고 계산</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/bizregcheck.html">
+<strong>사업자등록번호 검사기</strong>
+<span>사업자등록번호 형식과 체크섬 검사</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/rrncheck.html">
+<strong>주민등록번호 마스킹/검증기</strong>
+<span>주민등록번호 마스킹과 체크숫자 검증</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/receiptcheck.html">
+<strong>영수증 합계 검산기</strong>
+<span>영수증 항목을 합산하고 차이를 확인</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/timesheetcalc.html">
+<strong>근무표 자동 시간 합산기</strong>
+<span>근무표 행별 시간과 총 시간을 자동 합산</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/imagebatchrename.html">
+<strong>이미지 일괄 파일명 + 순번 부여기</strong>
+<span>이미지 파일명을 일괄 정리하고 순번 ZIP 저장</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/barcodebulk.html">
+<strong>품번 바코드 이미지 일괄 생성 저장</strong>
+<span>여러 품번을 바코드 PNG로 묶음 생성</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/qrbulk.html">
+<strong>QR 코드 이미지 일괄 생성 저장</strong>
+<span>여러 값으로 QR 이미지 ZIP 생성</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/barcode.html">
+<strong>바코드 생성기</strong>
+<span>여러 바코드 형식 생성과 PNG 저장</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/qrcode.html">
+<strong>QR 코드 생성기</strong>
+<span>단일 QR 코드 생성과 PNG 저장</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/ordercleaner.html">
+<strong>발주서 텍스트 정리</strong>
+<span>발주서 텍스트 줄 정리와 구분자 정규화</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/inventorysplitter.html">
+<strong>재고코드 분리기</strong>
+<span>재고코드를 접두/숫자/접미로 분리</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/optioncleaner.html">
+<strong>옵션명 정리기</strong>
+<span>옵션 문구 정리와 중복 제거</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/optioncombiner.html">
+<strong>옵션 조합 생성기</strong>
+<span>색상, 사이즈 등 조합 목록 생성</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/deliverymapping.html">
+<strong>택배 일괄폼 생성기</strong>
+<span>주문 엑셀을 묶음 배송 기준으로 정리하고 택배 일괄폼 XLSX로 변환</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/trackingnumbercleaner.html">
+<strong>송장번호 정리기</strong>
+<span>숫자만 추출, 중복 제거, 줄 정리</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/sizechart.html">
+<strong>사이즈표 생성기</strong>
+<span>사이즈표를 표 형태로 빠르게 생성</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/itemcoderule.html">
+<strong>품목코드 규칙 생성기</strong>
+<span>코드 규칙과 예시 품목코드 생성</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/csvtsv.html">
+<strong>CSV/TSV 변환기</strong>
+<span>CSV와 TSV 텍스트 상호 변환</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/filenamecleaner.html">
+<strong>파일명 일괄 정리기</strong>
+<span>금지문자 제거와 파일명 정리</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/textreplace.html">
+<strong>문자열 일괄 치환기</strong>
+<span>여러 줄 문자열 일괄 치환</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/vatcalc.html">
+<strong>부가세 계산기</strong>
+<span>공급가, 합계, 부가세를 빠르게 계산</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/percentcalc.html">
+<strong>비율 계산기</strong>
+<span>증감률, 할인율, 비중 계산</span>
+</a>
+</div>
+</div>
+</div>
+</nav>
+<div class="global-search-wrap">
+<input autocomplete="off" class="global-search" id="globalToolSearch" placeholder="도구 검색" type="search"/>
+<div class="search-dropdown" id="searchDropdown"></div>
+</div>
+</div>
+</header>
+<main class="page-main">
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+.delivery-tool {
+      --bg: #f5f6f8;
+      --card: #ffffff;
+      --text: #15171a;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --accent: #111827;
+      --accent2: #2563eb;
+      --danger: #dc2626;
+      --ok: #16a34a;
+      --warn: #f59e0b;
+      --soft: #f3f4f6;
+      --radius: 18px;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+.delivery-tool * {
+      box-sizing: border-box;
+    }
+.delivery-tool {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", Arial, sans-serif;
+      line-height: 1.5;
+    }
+.delivery-tool .wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+.delivery-tool .top {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+      align-items: stretch;
+      margin-bottom: 18px;
+    }
+.delivery-tool .hero,
+.delivery-tool .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+.delivery-tool .hero {
+      padding: 28px;
+    }
+.delivery-tool .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3vw, 38px);
+      letter-spacing: -0.05em;
+    }
+.delivery-tool .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+.delivery-tool .notice {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+.delivery-tool .notice strong {
+      font-size: 15px;
+    }
+.delivery-tool .notice ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+.delivery-tool .card {
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+.delivery-tool .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+.delivery-tool .section-title h2 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: -0.03em;
+    }
+.delivery-tool .small {
+      color: var(--muted);
+      font-size: 13px;
+    }
+.delivery-tool .upload-box {
+      border: 2px dashed #cbd5e1;
+      background: #f8fafc;
+      border-radius: 18px;
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+    }
+.delivery-tool .upload-box.dragover {
+      border-color: var(--accent2);
+      background: #eff6ff;
+    }
+.delivery-tool .upload-text strong {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+.delivery-tool .upload-text span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+.delivery-tool input[type="file"] {
+      display: none;
+    }
+.delivery-tool .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+.delivery-tool button,
+.delivery-tool .file-label {
+      appearance: none;
+      border: 0;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.15s ease, background 0.15s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      white-space: nowrap;
+    }
+.delivery-tool button:hover,
+.delivery-tool .file-label:hover {
+      opacity: 0.92;
+    }
+.delivery-tool button:active,
+.delivery-tool .file-label:active {
+      transform: translateY(1px);
+    }
+.delivery-tool button.secondary {
+      background: #e5e7eb;
+      color: #111827;
+    }
+.delivery-tool button.blue {
+      background: var(--accent2);
+    }
+.delivery-tool button.green {
+      background: var(--ok);
+    }
+.delivery-tool button.danger {
+      background: var(--danger);
+    }
+.delivery-tool button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+.delivery-tool .grid {
+      display: grid;
+      gap: 12px;
+    }
+.delivery-tool .grid.cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+.delivery-tool .grid.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+.delivery-tool .stat {
+      border: 1px solid var(--line);
+      background: #fafafa;
+      border-radius: 15px;
+      padding: 16px;
+    }
+.delivery-tool .stat b {
+      display: block;
+      font-size: 24px;
+      letter-spacing: -0.04em;
+    }
+.delivery-tool .stat span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+.delivery-tool .mapping-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+.delivery-tool .header-custom-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+.delivery-tool .header-custom-grid input {
+      font-weight: 700;
+    }
+.delivery-tool .save-state-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #f0fdf4;
+      color: #166534;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1px solid #bbf7d0;
+    }
+.delivery-tool .preview-header-input {
+      width: 100%;
+      min-width: 100px;
+      min-height: 34px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      background: #ffffff;
+      padding: 7px 9px;
+      font-size: 13px;
+      font-weight: 900;
+      color: #111827;
+    }
+.delivery-tool .preview-header-input:focus {
+      outline: 2px solid rgba(37, 99, 235, 0.25);
+      border-color: var(--accent2);
+    }
+.delivery-tool .preview-header-cell {
+      min-width: 170px;
+    }
+.delivery-tool .preview-header-editor {
+      display: grid;
+      grid-template-columns: minmax(120px, 1fr) 34px;
+      gap: 6px;
+      align-items: center;
+    }
+.delivery-tool .preview-header-source {
+      grid-column: 1 / -1;
+      width: 100%;
+      min-height: 32px;
+      border: 1px solid #d1d5db;
+      border-radius: 9px;
+      background: #ffffff;
+      padding: 5px 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #374151;
+    }
+.delivery-tool .preview-header-delete {
+      min-height: 34px;
+      width: 34px;
+      padding: 0;
+      border-radius: 9px;
+      background: #fee2e2;
+      color: #991b1b;
+      font-size: 13px;
+      font-weight: 900;
+    }
+.delivery-tool .preview-header-delete:disabled {
+      background: #e5e7eb;
+      color: #9ca3af;
+      opacity: 0.8;
+      cursor: not-allowed;
+    }
+.delivery-tool label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      color: #374151;
+      font-weight: 700;
+    }
+.delivery-tool select,
+.delivery-tool input[type="text"],
+.delivery-tool input[type="number"] {
+      width: 100%;
+      min-height: 42px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font: inherit;
+      background: #fff;
+      color: #111827;
+    }
+.delivery-tool .hidden {
+      display: none !important;
+    }
+.delivery-tool .table-wrap {
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      max-height: 520px;
+    }
+.delivery-tool table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 900px;
+      font-size: 13px;
+    }
+.delivery-tool .product-table {
+      width: 100%;
+      min-width: 100%;
+    }
+.delivery-tool .product-table-wrap {
+      width: 100%;
+    }
+.delivery-tool #previewArea,
+.delivery-tool #previewArea > .card {
+      width: 100%;
+    }
+.delivery-tool .shipment-table {
+      min-width: 1050px;
+    }
+.delivery-tool th,
+.delivery-tool td {
+      border-bottom: 1px solid var(--line);
+      padding: 10px 11px;
+      text-align: left;
+      vertical-align: top;
+      white-space: nowrap;
+    }
+.delivery-tool th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: #f9fafb;
+      font-weight: 800;
+      color: #374151;
+    }
+.delivery-tool tr:hover td {
+      background: #f8fafc;
+    }
+.delivery-tool td.long {
+      white-space: normal;
+      min-width: 280px;
+    }
+.delivery-tool .pill {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #3730a3;
+      padding: 3px 9px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+.delivery-tool .warn-box {
+      background: #fffbeb;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+.delivery-tool .error-box {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+.delivery-tool .ok-box {
+      background: #f0fdf4;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+.delivery-tool .split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+.delivery-tool .footer-actions {
+      position: sticky;
+      bottom: 16px;
+      z-index: 5;
+      margin-top: 18px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+.delivery-tool .filename-box {
+      min-width: 0;
+      flex: 1;
+    }
+.delivery-tool .filename-input-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 4px;
+    }
+.delivery-tool .filename-input-row input {
+      width: min(360px, 100%);
+      min-height: 38px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+.delivery-tool .code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+@media (max-width: 980px) {
+.delivery-tool {
+        padding: 14px;
+      }
+.delivery-tool .top {
+        grid-template-columns: 1fr;
+      }
+.delivery-tool .upload-box {
+        grid-template-columns: 1fr;
+      }
+.delivery-tool .mapping-grid,
+.delivery-tool .header-custom-grid,
+.delivery-tool .grid.cols-4,
+.delivery-tool .grid.cols-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+.delivery-tool .footer-actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+.delivery-tool .footer-actions .btn-row,
+.delivery-tool .footer-actions button {
+        width: 100%;
+      }
+.delivery-tool .filename-input-row {
+        align-items: stretch;
+        flex-direction: column;
+      }
+.delivery-tool .filename-input-row input {
+        width: 100%;
+      }
+}
+@media (max-width: 640px) {
+.delivery-tool .mapping-grid,
+.delivery-tool .header-custom-grid,
+.delivery-tool .grid.cols-4,
+.delivery-tool .grid.cols-3 {
+        grid-template-columns: 1fr;
+      }
+.delivery-tool table {
+        min-width: 760px;
+      }
+}
+.delivery-tool { border-radius: 18px; }
+.delivery-tool .wrap { width: 100%; }
+
+
+.delivery-tool .group-mode-box {
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+.delivery-tool .group-mode-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: #374151;
+      margin-bottom: 10px;
+    }
+.delivery-tool .group-mode-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+.delivery-tool .group-mode-option {
+      display: grid;
+      grid-template-columns: 18px 1fr;
+      gap: 10px;
+      align-items: start;
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 12px;
+      cursor: pointer;
+    }
+.delivery-tool .group-mode-option:has(input:checked) {
+      border-color: var(--accent2);
+      background: #eff6ff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+    }
+.delivery-tool .group-mode-option input {
+      margin-top: 3px;
+      accent-color: var(--accent2);
+    }
+.delivery-tool .group-mode-option b {
+      display: block;
+      font-size: 14px;
+      color: #111827;
+      margin-bottom: 2px;
+    }
+.delivery-tool .group-mode-option small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+@media (max-width: 760px) {
+.delivery-tool .group-mode-options {
+        grid-template-columns: 1fr;
+      }
+}
+/* 상품 요약 표 넘침 방지 */
+.delivery-tool #previewArea {
+      width: 100%;
+      max-width: 100%;
+    }
+.delivery-tool #previewArea > .card {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+.delivery-tool .product-table-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+.delivery-tool .product-table {
+      width: 100%;
+      min-width: 0 !important;
+      table-layout: fixed;
+    }
+.delivery-tool .product-table th,
+.delivery-tool .product-table td {
+      white-space: normal;
+    }
+.delivery-tool .product-table th:nth-child(1),
+.delivery-tool .product-table td:nth-child(1) {
+      width: 70px;
+      white-space: nowrap;
+    }
+.delivery-tool .product-table th:nth-child(2),
+.delivery-tool .product-table td:nth-child(2) {
+      width: auto;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+.delivery-tool .product-table th:nth-child(3),
+.delivery-tool .product-table td:nth-child(3) {
+      width: 110px;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+</style>
+<div class="delivery-tool">
+<div class="wrap">
+<div class="top">
+<section class="hero">
+<h1>택배 일괄폼 생성기</h1>
+<p>
+          쇼핑몰 주문 엑셀을 업로드하면 상품명/옵션/수량을 정리하고,
+          배송 묶음 기준을 선택해 상품명/옵션/수량을 정리하고 택배 일괄폼을 생성합니다. 옵션/사이즈는 반드시 상품명1에 합쳐집니다.
+        </p>
+</section>
+<aside class="notice card">
+<strong>생성되는 일괄폼 헤더</strong>
+<ul>
+<li>기본값: 받는사람 / 전화번호1 / 우편번호 / 주소 / 수량(A타입) / 상품명1 / 배송메시지</li>
+<li>택배 일괄폼 미리보기 표의 헤더 칸에서 바로 수정/추가/삭제할 수 있고, 각 헤더마다 표시할 정보를 선택할 수 있습니다.</li>
+<li>헤더명과 표시 정보 설정은 현재 기기에 자동 저장됩니다.</li>
+<li>수량(A타입)은 묶음 1건당 <b>1</b>로 고정됩니다.</li>
+<li>옵션/사이즈는 배송메시지가 아니라 <b>상품명1</b>에 붙습니다.</li>
+<li><b>합배송</b>: 같은 이름/전화번호/주소면 주문일시가 달라도 하나로 묶습니다.</li>
+<li><b>주문건별 분리</b>: 이름/전화번호/주소가 같아도 주문일시가 다르면 별도 택배로 분리합니다.</li>
+</ul>
+</aside>
+</div>
+<section class="card">
+<div class="section-title">
+<h2>1. 엑셀 업로드</h2>
+<span class="small">xlsx, xls, csv 가능</span>
+</div>
+<div class="upload-box" id="dropZone">
+<div class="upload-text">
+<strong>파일을 선택하거나 여기에 드래그하세요</strong>
+<span>첫 번째 시트를 기준으로 분석합니다. 헤더 행은 자동 감지합니다.</span>
+</div>
+<div class="btn-row">
+<label class="file-label" for="excelFile">엑셀 선택</label>
+<input accept=".xlsx,.xls,.csv" id="excelFile" type="file">
+<button class="secondary" id="resetBtn" type="button">초기화</button>
+</input></div>
+</div>
+<div class="ok-box hidden" id="fileInfo"></div>
+<div class="error-box hidden" id="errorBox"></div>
+</section>
+<section class="card hidden" id="mappingCard">
+<div class="section-title">
+<h2>2. 컬럼 자동 매핑 확인</h2>
+<span class="small">자동 인식이 틀리면 직접 바꾸세요. 옵션은 상품명에 붙고, 배송메시지는 요청사항/메모 계열만 사용합니다.</span>
+</div>
+<div class="group-mode-box">
+<div class="group-mode-title">배송 묶음 기준</div>
+<div class="group-mode-options">
+<label class="group-mode-option">
+<input name="groupMode" type="radio" value="mergeByRecipient"/>
+<span>
+<b>합배송</b>
+<small>받는사람 + 전화번호 + 주소가 같으면 주문일시가 달라도 하나로 묶습니다.</small>
+</span>
+</label>
+<label class="group-mode-option">
+<input name="groupMode" type="radio" value="separateByOrder"/>
+<span>
+<b>주문건별 분리</b>
+<small>받는사람 + 전화번호 + 주소 + 주문일시까지 같을 때만 묶습니다.</small>
+</span>
+</label>
+</div>
+</div>
+<div class="mapping-grid">
+<label class="field">
+          받는사람 *
+          <select id="mapReceiver"></select>
+</label>
+<label class="field">
+          전화번호1 *
+          <select id="mapPhone"></select>
+</label>
+<label class="field">
+          우편번호
+          <select id="mapZip"></select>
+</label>
+<label class="field">
+          주소 *
+          <select id="mapAddress"></select>
+</label>
+<label class="field">
+          주문일시 <span id="orderDateRequiredMark">*</span>
+<select id="mapOrderDate"></select>
+</label>
+<label class="field">
+          상품명 *
+          <select id="mapProduct"></select>
+</label>
+<label class="field">
+          옵션/사이즈
+          <select id="mapOption"></select>
+</label>
+<label class="field">
+          수량
+          <select id="mapQty"></select>
+</label>
+<label class="field">
+          배송메시지
+          <select id="mapMsg"></select>
+</label>
+</div>
+<div class="btn-row" style="margin-top: 14px;">
+<button class="blue" id="applyMapBtn" type="button">매핑 적용 / 다시 분석</button>
+</div>
+<div class="warn-box hidden" id="mappingWarn"></div>
+</section>
+<section class="card hidden" id="statsCard">
+<div class="section-title">
+<h2>3. 분석 결과</h2>
+<span class="small" id="groupModeSummary">주문건별 분리: 동일 수령인/전화번호/주소/주문일시만 하나의 택배로 묶음</span>
+</div>
+<div class="grid cols-4">
+<div class="stat">
+<b id="statRawRows">0</b>
+<span>원본 주문 행</span>
+</div>
+<div class="stat">
+<b id="statShipments">0</b>
+<span>생성 택배 건수</span>
+</div>
+<div class="stat">
+<b id="statItems">0</b>
+<span>총 상품 수량</span>
+</div>
+<div class="stat">
+<b id="statProducts">0</b>
+<span>상품/옵션 종류</span>
+</div>
+</div>
+</section>
+<div class="split hidden" id="previewArea">
+<section class="card">
+<div class="section-title">
+<h2>상품 요약</h2>
+<span class="small" id="productPreviewCount"></span>
+</div>
+<div class="table-wrap product-table-wrap">
+<table class="product-table">
+<thead>
+<tr>
+<th style="width: 70px;">번호</th>
+<th>상품명/옵션</th>
+<th style="width: 110px;">수량</th>
+</tr>
+</thead>
+<tbody id="productSummaryBody"></tbody>
+</table>
+</div>
+</section>
+<section class="card">
+<div class="section-title">
+<div>
+<h2>택배 일괄폼 미리보기</h2>
+<div class="small">아래 표의 헤더 칸을 직접 수정할 수 있고, 각 헤더마다 표시할 정보도 선택할 수 있습니다.</div>
+</div>
+<div class="btn-row">
+<button class="blue" id="addHeaderBtn" type="button">헤더 추가</button>
+<button class="secondary" id="resetHeaderBtn" type="button">헤더 기본값 복구</button>
+<button class="secondary" id="clearSavedHeaderBtn" type="button">기기 저장값 삭제</button>
+<span class="save-state-pill" id="headerSaveState">기기에 자동 저장됨</span>
+</div>
+</div>
+<div class="section-title" style="margin-top: -4px;">
+<span></span>
+<span class="small" id="shipmentPreviewCount"></span>
+</div>
+<div class="table-wrap shipment-table-wrap">
+<table class="shipment-table">
+<thead id="shipmentHead"></thead>
+<tbody id="shipmentBody"></tbody>
+</table>
+</div>
+</section>
+</div>
+<div class="footer-actions hidden" id="actionsBar">
+<div class="filename-box">
+<strong>다운로드 파일명</strong>
+<div class="filename-input-row">
+<span class="code" id="fileDatePrefix"></span>
+<input id="customFileName" maxlength="60" placeholder="예: 용인FC_온라인주문" type="text"/>
+<span class="code">_택배일괄폼.xlsx</span>
+</div>
+<div class="small code"><span id="downloadName"></span></div>
+</div>
+<div class="btn-row">
+<button class="green" id="downloadBtn" type="button">엑셀 일괄폼 다운로드</button>
+</div>
+</div>
+</div>
+</div>
+<section class="adfit-group">
+<div class="adfit-center-wrap adfit-center-wrap--wide">
+<div class="adfit-slot adfit-slot--wide">
+<ins class="kakao_ad_area" data-ad-height="90" data-ad-unit="DAN-VsJV4IQ44os8Khh3" data-ad-width="728" style="display:none;"></ins>
+</div>
+</div>
+<section class="section section--soft section--compact-gap">
+<div class="section-head compact">
+<div>
+<h2>같이 쓰기 좋은 도구</h2>
+<p>현재 도구와 함께 많이 쓰는 기능입니다.</p>
+</div>
+</div>
+<div class="tool-grid tool-grid--compact">
+<a class="tool-card tool-card--mini" href="../tools/base64.html">
+<div class="tool-card__icon">⌘</div>
+<h3>Base64 인코더/디코더</h3>
+<p>텍스트 Base64 인코딩 및 디코딩</p>
+</a>
+<a class="tool-card tool-card--mini" href="../tools/urlencode.html">
+<div class="tool-card__icon">⇄</div>
+<h3>URL 인코더/디코더</h3>
+<p>URL 문자열 인코딩과 디코딩</p>
+</a>
+<a class="tool-card tool-card--mini" href="../tools/jsonformatter.html">
+<div class="tool-card__icon">{ }</div>
+<h3>JSON 포맷터</h3>
+<p>JSON 정렬, 압축, 유효성 검사</p>
+</a>
+</div>
+</section>
+<div class="adfit-center-wrap">
+<div class="adfit-slot adfit-slot--rectangle">
+<ins class="kakao_ad_area" data-ad-height="250" data-ad-unit="DAN-CoukCOd8K1xiF99g" data-ad-width="300" style="display:none;"></ins>
+</div>
+</div>
+</section>
+<script>
+const state = {
+      workbook: null,
+      sheetName: "",
+      rows: [],
+      headerRowIndex: -1,
+      headers: [],
+      records: [],
+      mapping: {},
+      shipments: [],
+      productSummary: [],
+      warnings: [],
+      outputColumns: [],
+      groupMode: "separateByOrder"
+    };
+
+    const fieldLabels = {
+      receiver: "받는사람",
+      phone: "전화번호1",
+      zip: "우편번호",
+      address: "주소",
+      orderDate: "주문일시",
+      product: "상품명",
+      option: "옵션/사이즈",
+      qty: "수량",
+      msg: "배송메시지"
+    };
+
+    const STORAGE_KEY_OUTPUT_COLUMNS = "parcelBatchForm_outputColumns_v5_preview_editable";
+    const STORAGE_KEY_GROUP_MODE = "parcelBatchForm_groupMode_v1";
+
+    const defaultOutputColumns = [
+      { key: "receiver", header: "받는사람", source: "receiver" },
+      { key: "phone", header: "전화번호1", source: "phone" },
+      { key: "zip", header: "우편번호", source: "zip" },
+      { key: "address", header: "주소", source: "address" },
+      { key: "qty", header: "수량(A타입)", source: "parcelQty" },
+      { key: "product", header: "상품명1", source: "productText" },
+      { key: "msg", header: "배송메시지", source: "msg" }
+    ];
+
+    const defaultOutputHeaders = {
+      receiver: "받는사람",
+      phone: "전화번호1",
+      zip: "우편번호",
+      address: "주소",
+      qty: "수량(A타입)",
+      product: "상품명1",
+      msg: "배송메시지"
+    };
+
+    const outputSourceLabels = {
+      receiver: "받는사람 표시",
+      phone: "전화번호1 표시",
+      zip: "우편번호 표시",
+      address: "주소 표시",
+      orderDate: "주문일시 표시",
+      parcelQty: "수량(A타입) 표시",
+      productText: "상품명1 표시",
+      msg: "배송메시지 표시",
+      blank: "빈값 표시"
+    };
+
+    const selectors = {
+      receiver: document.getElementById("mapReceiver"),
+      phone: document.getElementById("mapPhone"),
+      zip: document.getElementById("mapZip"),
+      address: document.getElementById("mapAddress"),
+      orderDate: document.getElementById("mapOrderDate"),
+      product: document.getElementById("mapProduct"),
+      option: document.getElementById("mapOption"),
+      qty: document.getElementById("mapQty"),
+      msg: document.getElementById("mapMsg")
+    };
+
+    const keywordMap = {
+      receiver: [
+        "수령인", "받는사람", "받는 사람", "수취인", "받는분", "받는 분",
+        "수령자", "이름", "성명", "receiver", "name"
+      ],
+      phone: [
+        "수령인휴대전화", "수령인 휴대전화", "수령인전화번호", "수령인 전화번호",
+        "전화번호1", "전화번호", "휴대전화", "핸드폰", "연락처", "휴대폰",
+        "수취인전화", "받는분전화", "받는분 전화", "phone", "tel", "mobile"
+      ],
+      zip: [
+        "수령인우편번호", "수령인 우편번호", "우편번호", "받는분우편번호",
+        "받는분 우편번호", "zipcode", "zip", "postal"
+      ],
+      address: [
+        "수령인주소(전체)", "수령인 주소(전체)", "수령인주소", "수령인 주소",
+        "주소(전체)", "전체주소", "받는주소", "받는 주소", "배송지주소",
+        "배송지 주소", "주소", "address"
+      ],
+      orderDate: [
+        "주문일시", "주문 일시", "주문일자", "주문 일자", "주문일", "주문 일",
+        "주문날짜", "주문 날짜", "주문시간", "주문 시간", "주문시각", "주문 시각",
+        "결제일시", "결제 일시", "결제일자", "결제 일자", "주문등록일",
+        "orderdate", "order date", "orderdatetime", "order datetime", "orderedat",
+        "createdat", "created at", "order_time", "order time"
+      ],
+      product: [
+        "상품명(한국어 쇼핑몰)", "상품명", "제품명", "품목명", "주문상품명",
+        "주문 상품명", "상품", "품명", "product", "item"
+      ],
+      option: [
+        "상품옵션", "상품 옵션", "옵션명", "옵션", "사이즈", "size",
+        "색상", "컬러", "규격", "선택사항", "선택 옵션", "option"
+      ],
+      qty: [
+        "수량", "주문수량", "주문 수량", "구매수량", "구매 수량",
+        "상품수량", "상품 수량", "qty", "quantity", "ea"
+      ],
+      msg: [
+        "배송메시지", "배송메세지", "배송 메시지", "배송 메세지",
+        "배송시 요청사항", "배송시요청사항", "배송 요청사항", "배송요청사항",
+        "수령인배송메시지", "수령인 배송메시지", "수령인배송메세지", "수령인 배송메세지",
+        "요청사항", "요청 메세지", "요청메시지", "요청메세지",
+        "배송메모", "배송 메모", "배송비고", "배송 비고",
+        "deliverymessage", "message", "memo"
+      ]
+    };
+
+    const el = {
+      file: document.getElementById("excelFile"),
+      dropZone: document.getElementById("dropZone"),
+      resetBtn: document.getElementById("resetBtn"),
+      fileInfo: document.getElementById("fileInfo"),
+      errorBox: document.getElementById("errorBox"),
+      mappingCard: document.getElementById("mappingCard"),
+      mappingWarn: document.getElementById("mappingWarn"),
+      applyMapBtn: document.getElementById("applyMapBtn"),
+      statsCard: document.getElementById("statsCard"),
+      previewArea: document.getElementById("previewArea"),
+      productSummaryBody: document.getElementById("productSummaryBody"),
+      shipmentBody: document.getElementById("shipmentBody"),
+      statRawRows: document.getElementById("statRawRows"),
+      statShipments: document.getElementById("statShipments"),
+      statItems: document.getElementById("statItems"),
+      statProducts: document.getElementById("statProducts"),
+      productPreviewCount: document.getElementById("productPreviewCount"),
+      shipmentPreviewCount: document.getElementById("shipmentPreviewCount"),
+      actionsBar: document.getElementById("actionsBar"),
+      downloadBtn: document.getElementById("downloadBtn"),
+      downloadName: document.getElementById("downloadName"),
+      customFileName: document.getElementById("customFileName"),
+      fileDatePrefix: document.getElementById("fileDatePrefix"),
+      addHeaderBtn: document.getElementById("addHeaderBtn"),
+      resetHeaderBtn: document.getElementById("resetHeaderBtn"),
+      clearSavedHeaderBtn: document.getElementById("clearSavedHeaderBtn"),
+      headerSaveState: document.getElementById("headerSaveState"),
+      shipmentHead: document.getElementById("shipmentHead"),
+      groupModeInputs: Array.from(document.querySelectorAll('input[name="groupMode"]')),
+      groupModeSummary: document.getElementById("groupModeSummary"),
+      orderDateRequiredMark: document.getElementById("orderDateRequiredMark")
+    };
+
+    el.file.addEventListener("change", (event) => {
+      const file = event.target.files && event.target.files[0];
+      if (file) readExcelFile(file);
+    });
+
+    el.resetBtn.addEventListener("click", resetAll);
+    el.groupModeInputs.forEach((input) => {
+      input.addEventListener("change", (event) => {
+        setGroupMode(event.target.value, state.records.length > 0);
+      });
+    });
+    el.applyMapBtn.addEventListener("click", () => {
+      collectMappingFromUI();
+      analyzeByMapping();
+      renderAll();
+    });
+    el.downloadBtn.addEventListener("click", downloadBatchForm);
+    el.customFileName.addEventListener("input", renderDownloadName);
+
+    el.addHeaderBtn.addEventListener("click", addOutputColumn);
+
+    el.resetHeaderBtn.addEventListener("click", () => {
+      resetOutputColumns();
+      saveOutputColumnsToDevice();
+      renderShipments();
+    });
+
+    el.clearSavedHeaderBtn.addEventListener("click", () => {
+      clearSavedOutputColumns();
+      resetOutputColumns();
+      renderShipments();
+    });
+
+    loadOutputColumnsFromDevice();
+    loadGroupModeFromDevice();
+    syncGroupModeUI();
+    renderPreviewHeaders();
+
+    ["dragenter", "dragover"].forEach((name) => {
+      el.dropZone.addEventListener(name, (event) => {
+        event.preventDefault();
+        el.dropZone.classList.add("dragover");
+      });
+    });
+
+    ["dragleave", "drop"].forEach((name) => {
+      el.dropZone.addEventListener(name, (event) => {
+        event.preventDefault();
+        el.dropZone.classList.remove("dragover");
+      });
+    });
+
+    el.dropZone.addEventListener("drop", (event) => {
+      const file = event.dataTransfer.files && event.dataTransfer.files[0];
+      if (file) readExcelFile(file);
+    });
+
+    function isSeparateByOrderMode() {
+      return state.groupMode === "separateByOrder";
+    }
+
+    function getRequiredFields() {
+      return isSeparateByOrderMode()
+        ? ["receiver", "phone", "address", "orderDate", "product"]
+        : ["receiver", "phone", "address", "product"];
+    }
+
+    function setGroupMode(mode, shouldReanalyze = false) {
+      const allowed = new Set(["mergeByRecipient", "separateByOrder"]);
+      state.groupMode = allowed.has(mode) ? mode : "separateByOrder";
+      saveGroupModeToDevice();
+      syncGroupModeUI();
+
+      if (shouldReanalyze) {
+        collectMappingFromUI();
+        analyzeByMapping();
+        renderAll();
+      }
+    }
+
+    function syncGroupModeUI() {
+      el.groupModeInputs.forEach((input) => {
+        input.checked = input.value === state.groupMode;
+      });
+
+      if (el.orderDateRequiredMark) {
+        el.orderDateRequiredMark.textContent = isSeparateByOrderMode() ? "*" : "(합배송 시 선택)";
+      }
+
+      renderGroupModeSummary();
+    }
+
+    function renderGroupModeSummary() {
+      if (!el.groupModeSummary) return;
+
+      el.groupModeSummary.textContent = isSeparateByOrderMode()
+        ? "주문건별 분리: 동일 수령인/전화번호/주소/주문일시만 하나의 택배로 묶음"
+        : "합배송: 동일 수령인/전화번호/주소면 주문일시가 달라도 하나의 택배로 묶음";
+    }
+
+    function saveGroupModeToDevice() {
+      try {
+        localStorage.setItem(STORAGE_KEY_GROUP_MODE, state.groupMode);
+      } catch (error) {
+        console.error(error);
+      }
+    }
+
+    function loadGroupModeFromDevice() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_GROUP_MODE);
+        state.groupMode = ["mergeByRecipient", "separateByOrder"].includes(saved) ? saved : "separateByOrder";
+      } catch (error) {
+        console.error(error);
+        state.groupMode = "separateByOrder";
+      }
+    }
+
+    function resetAll() {
+      state.workbook = null;
+      state.sheetName = "";
+      state.rows = [];
+      state.headerRowIndex = -1;
+      state.headers = [];
+      state.records = [];
+      state.mapping = {};
+      state.shipments = [];
+      state.productSummary = [];
+      state.warnings = [];
+
+      el.file.value = "";
+      hide(el.fileInfo);
+      hide(el.errorBox);
+      hide(el.mappingCard);
+      hide(el.statsCard);
+      hide(el.previewArea);
+      hide(el.actionsBar);
+      hide(el.mappingWarn);
+      el.productSummaryBody.innerHTML = "";
+      el.shipmentBody.innerHTML = "";
+      el.customFileName.value = "";
+      loadOutputColumnsFromDevice();
+      renderPreviewHeaders();
+    }
+
+    function show(node) {
+      node.classList.remove("hidden");
+    }
+
+    function hide(node) {
+      node.classList.add("hidden");
+    }
+
+    function showError(message) {
+      el.errorBox.textContent = message;
+      show(el.errorBox);
+    }
+
+    function clearError() {
+      el.errorBox.textContent = "";
+      hide(el.errorBox);
+    }
+
+    function readExcelFile(file) {
+      resetAll();
+      clearError();
+
+      if (typeof XLSX === "undefined") {
+        showError("엑셀 라이브러리를 불러오지 못했습니다. 인터넷 연결 또는 CDN 차단 여부를 확인하세요.");
+        return;
+      }
+
+      const reader = new FileReader();
+
+      reader.onload = (event) => {
+        try {
+          const data = new Uint8Array(event.target.result);
+          const workbook = XLSX.read(data, { type: "array", cellDates: false });
+
+          if (!workbook.SheetNames.length) {
+            showError("시트를 찾을 수 없습니다.");
+            return;
+          }
+
+          const firstSheetName = workbook.SheetNames[0];
+          const sheet = workbook.Sheets[firstSheetName];
+          const rows = XLSX.utils.sheet_to_json(sheet, {
+            header: 1,
+            defval: "",
+            raw: false,
+            blankrows: false
+          });
+
+          if (!rows.length) {
+            showError("엑셀에 데이터가 없습니다.");
+            return;
+          }
+
+          state.workbook = workbook;
+          state.sheetName = firstSheetName;
+          state.rows = rows;
+          state.headerRowIndex = detectHeaderRow(rows);
+          buildHeadersAndRecords();
+          autoMapColumns();
+          populateMappingUI();
+          analyzeByMapping();
+          renderAll();
+
+          el.fileInfo.innerHTML = `
+            <b>${escapeHtml(file.name)}</b> 분석 완료 ·
+            시트: <b>${escapeHtml(firstSheetName)}</b> ·
+            감지된 헤더 행: <b>${state.headerRowIndex + 1}행</b>
+          `;
+          show(el.fileInfo);
+        } catch (error) {
+          console.error(error);
+          showError("엑셀을 읽는 중 오류가 발생했습니다. 파일 형식 또는 손상 여부를 확인하세요.");
+        }
+      };
+
+      reader.onerror = () => {
+        showError("파일을 읽지 못했습니다.");
+      };
+
+      reader.readAsArrayBuffer(file);
+    }
+
+    function detectHeaderRow(rows) {
+      let bestIndex = 0;
+      let bestScore = -1;
+      const limit = Math.min(rows.length, 25);
+
+      for (let i = 0; i < limit; i++) {
+        const row = rows[i] || [];
+        const joined = row.map(normalizeHeaderText).join(" ");
+        const nonEmptyCount = row.filter((cell) => String(cell).trim() !== "").length;
+
+        let score = nonEmptyCount * 0.2;
+
+        Object.values(keywordMap).forEach((keywords) => {
+          keywords.forEach((keyword) => {
+            const key = normalizeHeaderText(keyword);
+            if (key && joined.includes(key)) score += 4;
+          });
+        });
+
+        if (score > bestScore) {
+          bestScore = score;
+          bestIndex = i;
+        }
+      }
+
+      return bestIndex;
+    }
+
+    function buildHeadersAndRecords() {
+      const headerRow = state.rows[state.headerRowIndex] || [];
+      const used = new Map();
+
+      state.headers = headerRow.map((cell, index) => {
+        let base = String(cell || "").trim();
+        if (!base) base = `빈헤더_${index + 1}`;
+
+        if (!used.has(base)) {
+          used.set(base, 1);
+          return base;
+        }
+
+        const next = used.get(base) + 1;
+        used.set(base, next);
+        return `${base}_${next}`;
+      });
+
+      state.records = [];
+
+      for (let r = state.headerRowIndex + 1; r < state.rows.length; r++) {
+        const row = state.rows[r] || [];
+        const isEmpty = row.every((cell) => String(cell || "").trim() === "");
+        if (isEmpty) continue;
+
+        const obj = {
+          __rowNumber: r + 1,
+          __raw: row
+        };
+
+        state.headers.forEach((header, c) => {
+          obj[header] = cellToText(row[c]);
+        });
+
+        state.records.push(obj);
+      }
+    }
+
+    function autoMapColumns() {
+      const mapping = {};
+
+      Object.keys(keywordMap).forEach((field) => {
+        mapping[field] = findBestHeader(field);
+      });
+
+      state.mapping = mapping;
+    }
+
+    function findBestHeader(field) {
+      const keywords = keywordMap[field].map(normalizeHeaderText);
+      let best = "";
+      let bestScore = 0;
+
+      const blockedTokens = {
+        receiver: ["주문자", "구매자", "결제자", "sender", "보내는"],
+        phone: ["주문자", "구매자", "결제자", "sender", "보내는"],
+        zip: ["주문자", "구매자", "결제자", "sender", "보내는"],
+        address: ["주문자", "구매자", "결제자", "sender", "보내는"],
+        orderDate: ["수령", "배송", "출고", "발송", "완료", "취소", "변경", "메시지", "메세지", "memo"],
+        product: ["배송메시지", "배송메세지", "요청사항", "메모", "비고", "주소", "전화", "우편"],
+        option: ["배송메시지", "배송메세지", "요청사항", "배송메모", "배송비고", "주소", "전화", "우편"],
+        qty: ["금액", "가격", "단가", "결제", "배송비"],
+        msg: [
+          "상품옵션", "상품 옵션", "옵션", "사이즈", "size", "색상", "컬러", "color",
+          "규격", "상품명", "제품명", "품목명", "상품", "수량", "qty", "quantity",
+          "주소", "전화", "우편", "receiver", "product", "item"
+        ]
+      };
+
+      state.headers.forEach((header) => {
+        const normalized = normalizeHeaderText(header);
+        let score = 0;
+
+        const blocked = (blockedTokens[field] || []).some((token) => {
+          const nt = normalizeHeaderText(token);
+          return nt && normalized.includes(nt);
+        });
+
+        // 배송메시지는 옵션/상품/주소/전화 계열 컬럼을 절대 자동 선택하지 않음.
+        if (field === "msg" && blocked) return;
+
+        keywords.forEach((keyword) => {
+          if (!keyword) return;
+          if (normalized === keyword) score += 120;
+          else if (normalized.includes(keyword)) score += 60;
+          else if (keyword.includes(normalized) && normalized.length >= 2) score += 15;
+        });
+
+        // 필드별 혼동 방지. 엑셀이 알아서 정리되면 인류가 이렇게 고생하지 않았겠죠.
+        if (blocked) score -= 120;
+
+        if (field === "product" && normalized.includes("옵션")) score -= 80;
+        if (field === "option" && normalized.includes("상품명") && !normalized.includes("옵션")) score -= 60;
+        if (field === "option" && (normalized.includes("옵션") || normalized.includes("사이즈") || normalized.includes("size"))) score += 80;
+        if (field === "msg" && (normalized.includes("배송") || normalized.includes("요청") || normalized.includes("메시지") || normalized.includes("메세지"))) score += 40;
+
+        if (score > bestScore) {
+          bestScore = score;
+          best = header;
+        }
+      });
+
+      return bestScore > 0 ? best : "";
+    }
+
+    function populateMappingUI() {
+      Object.entries(selectors).forEach(([field, select]) => {
+        select.innerHTML = "";
+
+        const empty = document.createElement("option");
+        empty.value = "";
+        empty.textContent = field === "qty" ? "선택 안 함 - 기본 1" : "선택 안 함";
+        select.appendChild(empty);
+
+        state.headers.forEach((header) => {
+          const option = document.createElement("option");
+          option.value = header;
+          option.textContent = header;
+          select.appendChild(option);
+        });
+
+        select.value = state.mapping[field] || "";
+      });
+
+      show(el.mappingCard);
+    }
+
+    function collectMappingFromUI() {
+      Object.entries(selectors).forEach(([field, select]) => {
+        state.mapping[field] = select.value || "";
+      });
+    }
+
+    function analyzeByMapping() {
+      state.warnings = [];
+
+      preventMessageColumnConflicts();
+
+      const missing = getRequiredFields().filter((field) => !state.mapping[field]);
+      if (missing.length) {
+        state.warnings.push(`필수 컬럼 누락: ${missing.map((f) => fieldLabels[f]).join(", ")}`);
+      }
+
+      const productMap = new Map();
+      const shipmentMap = new Map();
+
+      let totalQty = 0;
+      let usableRows = 0;
+
+      state.records.forEach((row) => {
+        const receiver = cleanSpaces(getMapped(row, "receiver"));
+        const phone = cleanPhoneDisplay(getMapped(row, "phone"));
+        const zip = cleanSpaces(getMapped(row, "zip"));
+        const address = cleanSpaces(getMapped(row, "address"));
+        const orderDate = cleanOrderDateDisplay(getMapped(row, "orderDate"));
+        const product = cleanSpaces(getMapped(row, "product"));
+        const option = cleanSpaces(getMapped(row, "option"));
+        const qty = parseQty(getMapped(row, "qty"));
+
+        if (!receiver && !phone && !address && !product && (!isSeparateByOrderMode() || !orderDate)) return;
+        usableRows++;
+
+        if (!receiver || !phone || !address || !product || (isSeparateByOrderMode() && !orderDate)) {
+          state.warnings.push(`${row.__rowNumber}행: ${getRequiredFields().map((f) => fieldLabels[f]).join("/")} 중 빈 값이 있습니다.`);
+        }
+
+        const itemName = buildItemName(product, option);
+        if (!itemName) return;
+
+        totalQty += qty;
+
+        const productKey = normalizeForKey(itemName);
+        if (!productMap.has(productKey)) {
+          productMap.set(productKey, {
+            itemName,
+            qty: 0
+          });
+        }
+        productMap.get(productKey).qty += qty;
+
+        const shipmentKeyParts = [
+          normalizeForKey(receiver),
+          normalizePhoneForKey(phone),
+          normalizeAddressForKey(address)
+        ];
+
+        if (isSeparateByOrderMode()) {
+          shipmentKeyParts.push(normalizeOrderDateForKey(orderDate));
+        }
+
+        const shipmentKey = shipmentKeyParts.join("|");
+
+        if (!shipmentMap.has(shipmentKey)) {
+          shipmentMap.set(shipmentKey, {
+            receiver,
+            phone,
+            zip,
+            address,
+            orderDate,
+            orderDateSet: new Set(orderDate ? [orderDate] : []),
+            parcelQty: 1,
+            msgSet: new Set(),
+            itemMap: new Map(),
+            sourceRows: []
+          });
+        }
+
+        const shipment = shipmentMap.get(shipmentKey);
+        shipment.sourceRows.push(row.__rowNumber);
+        if (orderDate && shipment.orderDateSet) shipment.orderDateSet.add(orderDate);
+
+        if (!shipment.zip && zip) shipment.zip = zip;
+
+        const msg = cleanSpaces(getMapped(row, "msg"));
+        if (msg) shipment.msgSet.add(msg);
+
+        if (!shipment.itemMap.has(productKey)) {
+          shipment.itemMap.set(productKey, {
+            itemName,
+            qty: 0
+          });
+        }
+        shipment.itemMap.get(productKey).qty += qty;
+      });
+
+      state.productSummary = Array.from(productMap.values())
+        .sort((a, b) => {
+          if (b.qty !== a.qty) return b.qty - a.qty;
+          return a.itemName.localeCompare(b.itemName, "ko");
+        });
+
+      state.shipments = Array.from(shipmentMap.values()).map((shipment) => {
+        const items = Array.from(shipment.itemMap.values()).map((item) => {
+          return `${item.itemName} ${formatQty(item.qty)}EA`;
+        });
+
+        return {
+          receiver: shipment.receiver,
+          phone: shipment.phone,
+          zip: shipment.zip,
+          address: shipment.address,
+          orderDate: shipment.orderDateSet ? Array.from(shipment.orderDateSet).join(" / ") : shipment.orderDate,
+          parcelQty: 1,
+          productText: items.join(" / "),
+          msg: Array.from(shipment.msgSet).join(" / "),
+          sourceRows: shipment.sourceRows
+        };
+      });
+
+      state.shipments.sort((a, b) => {
+        const nameCompare = a.receiver.localeCompare(b.receiver, "ko");
+        if (nameCompare !== 0) return nameCompare;
+        const phoneCompare = a.phone.localeCompare(b.phone, "ko");
+        if (phoneCompare !== 0) return phoneCompare;
+        const addressCompare = a.address.localeCompare(b.address, "ko");
+        if (addressCompare !== 0) return addressCompare;
+        return a.orderDate.localeCompare(b.orderDate, "ko");
+      });
+
+      state.totalQty = totalQty;
+      state.usableRows = usableRows;
+    }
+
+    function preventMessageColumnConflicts() {
+      const msgHeader = state.mapping.msg;
+      if (!msgHeader) return;
+
+      const msgNorm = normalizeHeaderText(msgHeader);
+      const forbiddenWords = [
+        "상품옵션", "상품 옵션", "옵션", "사이즈", "size", "색상", "컬러", "color",
+        "규격", "상품명", "제품명", "품목명", "상품", "수량", "qty", "quantity"
+      ].map(normalizeHeaderText);
+
+      const sameAsProductOrOption =
+        msgHeader === state.mapping.product ||
+        msgHeader === state.mapping.option;
+
+      const looksLikeProductData = forbiddenWords.some((word) => word && msgNorm.includes(word));
+
+      if (sameAsProductOrOption || looksLikeProductData) {
+        state.warnings.push(`배송메시지 컬럼이 상품/옵션 계열("${msgHeader}")로 잡혀 있어 배송메시지 매핑을 비웠습니다.`);
+        state.mapping.msg = "";
+        if (selectors.msg) selectors.msg.value = "";
+      }
+    }
+
+    function renderAll() {
+      renderWarnings();
+      renderStats();
+      renderProductSummary();
+      renderShipments();
+      renderDownloadName();
+      renderGroupModeSummary();
+      renderPreviewHeaders();
+
+      show(el.statsCard);
+      show(el.previewArea);
+      show(el.actionsBar);
+      el.downloadBtn.disabled = !canDownload();
+    }
+
+    function renderWarnings() {
+      const unique = Array.from(new Set(state.warnings)).slice(0, 40);
+
+      if (!unique.length) {
+        hide(el.mappingWarn);
+        return;
+      }
+
+      el.mappingWarn.innerHTML = `
+        <b>확인 필요</b><br>
+        ${unique.map(escapeHtml).join("<br>")}
+        ${state.warnings.length > 40 ? `<br>외 ${state.warnings.length - 40}건 더 있음` : ""}
+      `;
+      show(el.mappingWarn);
+    }
+
+    function renderStats() {
+      el.statRawRows.textContent = String(state.usableRows || state.records.length || 0);
+      el.statShipments.textContent = String(state.shipments.length);
+      el.statItems.textContent = String(formatQty(state.totalQty || 0));
+      el.statProducts.textContent = String(state.productSummary.length);
+    }
+
+    function renderProductSummary() {
+      const max = 500;
+      const list = state.productSummary.slice(0, max);
+
+      el.productSummaryBody.innerHTML = list.map((item, index) => `
+        <tr>
+          <td>${index + 1}</td>
+          <td class="long">${escapeHtml(item.itemName)}</td>
+          <td><span class="pill">${escapeHtml(formatQty(item.qty))}EA</span></td>
+        </tr>
+      `).join("");
+
+      el.productPreviewCount.textContent =
+        state.productSummary.length > max
+          ? `${max}개만 표시 / 전체 ${state.productSummary.length}개`
+          : `전체 ${state.productSummary.length}개`;
+    }
+
+    function renderShipments() {
+      renderPreviewHeaders();
+
+      const max = 500;
+      const list = state.shipments.slice(0, max);
+
+      el.shipmentBody.innerHTML = list.map((row) => {
+        const cells = getOutputColumns().map((column) => {
+          const value = getOutputColumnValue(row, column);
+          const longClass = ["address", "productText", "msg"].includes(column.source) ? "long" : "";
+          return `<td class="${longClass}">${escapeHtml(value)}</td>`;
+        }).join("");
+
+        return `<tr>${cells}</tr>`;
+      }).join("");
+
+      el.shipmentPreviewCount.textContent =
+        state.shipments.length > max
+          ? `${max}건만 표시 / 전체 ${state.shipments.length}건`
+          : `전체 ${state.shipments.length}건`;
+    }
+
+    function renderDownloadName() {
+      const date = getTodayYmd();
+      const custom = getSafeCustomFileName();
+      const middle = custom ? `_${custom}` : "";
+      const fileName = `${date}${middle}_택배일괄폼.xlsx`;
+
+      el.fileDatePrefix.textContent = `${date}_`;
+      el.downloadName.textContent = fileName;
+    }
+
+    function canDownload() {
+      const missing = getRequiredFields().some((field) => !state.mapping[field]);
+      return !missing && state.shipments.length > 0;
+    }
+
+    function getOutputColumns() {
+      if (!Array.isArray(state.outputColumns) || state.outputColumns.length === 0) {
+        state.outputColumns = cloneDefaultOutputColumns();
+      }
+
+      return state.outputColumns;
+    }
+
+    function cloneDefaultOutputColumns() {
+      return defaultOutputColumns.map((column) => ({ ...column }));
+    }
+
+    function getOutputHeaders() {
+      return getOutputColumns().map((column, index) => {
+        const header = String(column.header || "").trim();
+        return header || `컬럼${index + 1}`;
+      });
+    }
+
+    function resetOutputColumns() {
+      state.outputColumns = cloneDefaultOutputColumns();
+      markHeaderSavedState("기본값으로 복구됨");
+    }
+
+    function addOutputColumn() {
+      const columns = getOutputColumns();
+      columns.push({
+        key: `custom_${Date.now()}`,
+        header: `추가헤더${columns.length + 1}`,
+        source: "blank"
+      });
+
+      saveOutputColumnsToDevice();
+      renderShipments();
+    }
+
+    function deleteOutputColumn(index) {
+      const columns = getOutputColumns();
+
+      if (columns.length <= 1) {
+        alert("헤더는 최소 1개 이상 필요합니다.");
+        return;
+      }
+
+      columns.splice(index, 1);
+      saveOutputColumnsToDevice();
+      renderShipments();
+    }
+
+    function updateOutputColumnHeader(index, value) {
+      const columns = getOutputColumns();
+      if (!columns[index]) return;
+
+      columns[index].header = value;
+      saveOutputColumnsToDevice();
+    }
+
+    function updateOutputColumnSource(index, value) {
+      const columns = getOutputColumns();
+      if (!columns[index]) return;
+
+      const allowedSources = new Set(Object.keys(outputSourceLabels));
+      columns[index].source = allowedSources.has(value) ? value : "blank";
+
+      saveOutputColumnsToDevice();
+      renderShipments();
+    }
+
+    function getOutputColumnValue(row, column) {
+      switch (column.source) {
+        case "receiver":
+          return row.receiver;
+        case "phone":
+          return row.phone;
+        case "zip":
+          return row.zip;
+        case "address":
+          return row.address;
+        case "orderDate":
+          return row.orderDate;
+        case "parcelQty":
+          return row.parcelQty;
+        case "productText":
+          return row.productText;
+        case "msg":
+          return row.msg;
+        case "blank":
+        default:
+          return "";
+      }
+    }
+
+    function saveOutputColumnsToDevice() {
+      try {
+        const cleanColumns = getOutputColumns().map((column, index) => ({
+          key: String(column.key || `col_${index}`),
+          header: String(column.header || "").trim(),
+          source: String(column.source || "blank")
+        }));
+
+        localStorage.setItem(STORAGE_KEY_OUTPUT_COLUMNS, JSON.stringify(cleanColumns));
+        markHeaderSavedState("기기에 자동 저장됨");
+      } catch (error) {
+        console.error(error);
+        markHeaderSavedState("저장 실패", true);
+      }
+    }
+
+    function loadOutputColumnsFromDevice() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_OUTPUT_COLUMNS);
+        if (!raw) {
+          state.outputColumns = cloneDefaultOutputColumns();
+          markHeaderSavedState("기본값 사용 중");
+          return;
+        }
+
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed) || !parsed.length) {
+          state.outputColumns = cloneDefaultOutputColumns();
+          markHeaderSavedState("기본값 사용 중");
+          return;
+        }
+
+        const allowedSources = new Set(Object.keys(outputSourceLabels));
+
+        state.outputColumns = parsed.map((column, index) => ({
+          key: String(column.key || `col_${index}`),
+          header: String(column.header || `컬럼${index + 1}`),
+          source: allowedSources.has(column.source) ? column.source : "blank"
+        }));
+
+        markHeaderSavedState("저장값 불러옴");
+      } catch (error) {
+        console.error(error);
+        state.outputColumns = cloneDefaultOutputColumns();
+        markHeaderSavedState("저장값 오류로 기본값 사용", true);
+      }
+    }
+
+    function clearSavedOutputColumns() {
+      try {
+        localStorage.removeItem(STORAGE_KEY_OUTPUT_COLUMNS);
+        markHeaderSavedState("기기 저장값 삭제됨");
+      } catch (error) {
+        console.error(error);
+        markHeaderSavedState("삭제 실패", true);
+      }
+    }
+
+    function markHeaderSavedState(message, isError = false) {
+      if (!el.headerSaveState) return;
+
+      el.headerSaveState.textContent = message;
+
+      if (isError) {
+        el.headerSaveState.style.background = "#fef2f2";
+        el.headerSaveState.style.color = "#991b1b";
+        el.headerSaveState.style.borderColor = "#fecaca";
+      } else {
+        el.headerSaveState.style.background = "#f0fdf4";
+        el.headerSaveState.style.color = "#166534";
+        el.headerSaveState.style.borderColor = "#bbf7d0";
+      }
+    }
+
+    function renderPreviewHeaders() {
+      const columns = getOutputColumns();
+
+      el.shipmentHead.innerHTML = `
+        <tr>
+          ${columns.map((column, index) => {
+            const selectedSource = outputSourceLabels[column.source] ? column.source : "blank";
+            const sourceOptions = Object.entries(outputSourceLabels).map(([value, label]) => {
+              return `<option value="${escapeHtml(value)}" ${selectedSource === value ? "selected" : ""}>${escapeHtml(label)}</option>`;
+            }).join("");
+
+            return `
+              <th class="preview-header-cell">
+                <div class="preview-header-editor">
+                  <input
+                    class="preview-header-input"
+                    type="text"
+                    value="${escapeHtml(column.header || `컬럼${index + 1}`)}"
+                    aria-label="${index + 1}열 헤더명"
+                    data-header-index="${index}"
+                  />
+                  <button
+                    type="button"
+                    class="preview-header-delete"
+                    title="헤더 삭제"
+                    data-delete-index="${index}"
+                    ${columns.length <= 1 ? "disabled" : ""}
+                  >×</button>
+                  <select
+                    class="preview-header-source"
+                    aria-label="${index + 1}열 표시 정보"
+                    data-source-index="${index}"
+                  >
+                    ${sourceOptions}
+                  </select>
+                </div>
+              </th>
+            `;
+          }).join("")}
+        </tr>
+      `;
+
+      el.shipmentHead.querySelectorAll("[data-header-index]").forEach((input) => {
+        input.addEventListener("input", (event) => {
+          const index = Number(event.target.dataset.headerIndex);
+          updateOutputColumnHeader(index, event.target.value);
+        });
+      });
+
+      el.shipmentHead.querySelectorAll("[data-source-index]").forEach((select) => {
+        select.addEventListener("change", (event) => {
+          const index = Number(event.target.dataset.sourceIndex);
+          updateOutputColumnSource(index, event.target.value);
+        });
+      });
+
+      el.shipmentHead.querySelectorAll("[data-delete-index]").forEach((button) => {
+        button.addEventListener("click", (event) => {
+          const index = Number(event.currentTarget.dataset.deleteIndex);
+          deleteOutputColumn(index);
+        });
+      });
+    }
+
+    function downloadBatchForm() {
+      if (!canDownload()) {
+        showError("필수 컬럼 매핑을 확인하세요. 합배송은 받는사람/전화번호1/주소/상품명이 필요하고, 주문건별 분리는 주문일시도 필요합니다.");
+        return;
+      }
+
+      const header = getOutputHeaders();
+
+      const body = state.shipments.map((row) => {
+        return getOutputColumns().map((column) => getOutputColumnValue(row, column));
+      });
+
+      const ws = XLSX.utils.aoa_to_sheet([header, ...body]);
+
+      ws["!cols"] = getOutputColumns().map((column) => {
+        if (column.source === "address") return { wch: 45 };
+        if (column.source === "productText") return { wch: 70 };
+        if (column.source === "msg") return { wch: 35 };
+        if (column.source === "phone") return { wch: 18 };
+        if (column.source === "orderDate") return { wch: 22 };
+        if (column.source === "zip" || column.source === "parcelQty") return { wch: 12 };
+        return { wch: Math.max(14, String(column.header || "").length + 6) };
+      });
+
+      const range = XLSX.utils.decode_range(ws["!ref"]);
+      const outputColumns = getOutputColumns();
+
+      for (let R = range.s.r; R <= range.e.r; R++) {
+        for (let C = range.s.c; C <= range.e.c; C++) {
+          const addr = XLSX.utils.encode_cell({ r: R, c: C });
+          if (!ws[addr]) continue;
+          const source = outputColumns[C] ? outputColumns[C].source : "";
+          ws[addr].t = source === "parcelQty" && R > 0 ? "n" : "s";
+        }
+      }
+
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "일괄폼");
+
+      const fileName = buildDownloadFileName();
+      XLSX.writeFile(wb, fileName);
+    }
+
+    function getMapped(row, field) {
+      const header = state.mapping[field];
+      if (!header) return "";
+      return cellToText(row[header]);
+    }
+
+    function buildItemName(product, option) {
+      const p = cleanSpaces(product);
+      const o = cleanSpaces(option);
+
+      if (p && o) {
+        const np = normalizeForKey(p);
+        const no = normalizeForKey(o);
+
+        // 상품명 안에 옵션 문자열이 이미 들어 있으면 중복으로 붙이지 않음
+        if (np.includes(no)) return p;
+
+        // 옵션 컬럼에 상품명까지 같이 들어간 특이 케이스 보정
+        if (no.includes(np)) return o;
+
+        return `${p} ${o}`;
+      }
+
+      return p || o || "";
+    }
+
+    function parseQty(value) {
+      const raw = String(value || "").trim();
+
+      if (!raw) return 1;
+
+      const normalized = raw
+        .replace(/,/g, "")
+        .replace(/[０-９]/g, (digit) => String.fromCharCode(digit.charCodeAt(0) - 0xFEE0));
+
+      const match = normalized.match(/-?\d+(\.\d+)?/);
+      if (!match) return 1;
+
+      const num = Number(match[0]);
+
+      if (!Number.isFinite(num) || num <= 0) return 1;
+
+      return num;
+    }
+
+    function formatQty(num) {
+      const n = Number(num);
+      if (!Number.isFinite(n)) return "0";
+      return Number.isInteger(n) ? String(n) : String(Number(n.toFixed(2)));
+    }
+
+    function cellToText(value) {
+      if (value === null || value === undefined) return "";
+      return String(value).replace(/\u00a0/g, " ").trim();
+    }
+
+    function cleanSpaces(value) {
+      return cellToText(value).replace(/\s+/g, " ").trim();
+    }
+
+    function cleanPhoneDisplay(value) {
+      const text = cellToText(value);
+
+      if (!text) return "";
+
+      // 엑셀에서 1.010E+10처럼 깨진 경우는 완벽 복원이 어렵지만 가능한 일반 숫자는 보정
+      if (/^\d+(\.0+)?$/.test(text)) {
+        return text.replace(/\.0+$/, "");
+      }
+
+      return text.replace(/\s+/g, "").trim();
+    }
+
+    function normalizePhoneForKey(value) {
+      return cellToText(value).replace(/\D/g, "");
+    }
+
+    function cleanOrderDateDisplay(value) {
+      return cleanSpaces(value);
+    }
+
+    function normalizeOrderDateForKey(value) {
+      return cleanOrderDateDisplay(value).toLowerCase().trim();
+    }
+
+    function normalizeAddressForKey(value) {
+      return cellToText(value)
+        .toLowerCase()
+        .replace(/\s+/g, "")
+        .replace(/[()［］\[\]{}]/g, "");
+    }
+
+    function normalizeForKey(value) {
+      return cellToText(value)
+        .toLowerCase()
+        .replace(/\s+/g, "")
+        .replace(/[()［］\[\]{}]/g, "")
+        .trim();
+    }
+
+    function normalizeHeaderText(value) {
+      return cellToText(value)
+        .toLowerCase()
+        .replace(/\s+/g, "")
+        .replace(/[()［］\[\]{}_\-\/\\.:]/g, "")
+        .trim();
+    }
+
+    function buildDownloadFileName() {
+      const date = getTodayYmd();
+      const custom = getSafeCustomFileName();
+      const middle = custom ? `_${custom}` : "";
+      return `${date}${middle}_택배일괄폼.xlsx`;
+    }
+
+    function getSafeCustomFileName() {
+      const raw = el.customFileName ? el.customFileName.value : "";
+      return sanitizeFileNamePart(raw);
+    }
+
+    function sanitizeFileNamePart(value) {
+      return String(value || "")
+        .trim()
+        .replace(/[\\/:*?"<>|]/g, "")
+        .replace(/\s+/g, "_")
+        .replace(/_+/g, "_")
+        .replace(/^_+|_+$/g, "");
+    }
+
+    function getTodayYmd() {
+      const date = new Date();
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      const d = String(date.getDate()).padStart(2, "0");
+      return `${y}${m}${d}`;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+</script>
+</main>
+<div aria-hidden="true" class="floating-ad-layer">
+<aside aria-label="좌측 세로 광고" class="floating-ad floating-ad--vertical floating-ad--left">
+<ins class="kakao_ad_area" data-ad-height="600" data-ad-unit="DAN-hvnp7bDo9Z9DrS72" data-ad-width="160" style="display:none;"></ins>
+</aside>
+<aside aria-label="우측 세로 광고" class="floating-ad floating-ad--vertical floating-ad--right">
+<ins class="kakao_ad_area" data-ad-height="600" data-ad-unit="DAN-8OLirczFz3XHm2Ow" data-ad-width="160" style="display:none;"></ins>
+</aside>
+<div aria-label="모바일 하단 광고" class="floating-ad-mobile">
+<ins class="kakao_ad_area" data-ad-height="100" data-ad-unit="DAN-qsOMdw33DMRqUXFf" data-ad-width="320" style="display:none;"></ins>
+</div>
+</div>
+<script async="" src="//t1.kakaocdn.net/kas/static/ba.min.js" type="text/javascript"></script>
+<footer class="site-footer">
+<div class="site-footer__inner">
+<p>© 2026 WOONIVERSE TOOLS</p>
+<p style="display:none;"><a href="../sitemap.xml">XML Sitemap</a></p>
+</div>
+</footer>
+</div>
+<script>
+window.WOONIVERSE_TOOLS = {
+    baseUrl: "../",
+    tools: [{"slug":"base64","name":"Base64 인코더/디코더","icon":"⌘","description":"텍스트 Base64 인코딩 및 디코딩","path":"tools/base64.html","keywords":["base64","encode","decode"],"category_key":"dev","category_name":"개발도구"},{"slug":"urlencode","name":"URL 인코더/디코더","icon":"⇄","description":"URL 문자열 인코딩과 디코딩","path":"tools/urlencode.html","keywords":["url","encode","decode","query"],"category_key":"dev","category_name":"개발도구"},{"slug":"jsonformatter","name":"JSON 포맷터","icon":"{ }","description":"JSON 정렬, 압축, 유효성 검사","path":"tools/jsonformatter.html","keywords":["json","format","beautify","minify"],"category_key":"dev","category_name":"개발도구"},{"slug":"uuidgen","name":"UUID 생성기","icon":"◎","description":"UUID v4 여러 개 생성","path":"tools/uuidgen.html","keywords":["uuid","guid","random"],"category_key":"dev","category_name":"개발도구"},{"slug":"hashgen","name":"해시 생성기","icon":"#","description":"MD5, SHA-1, SHA-256, SHA-512 해시 생성","path":"tools/hashgen.html","keywords":["hash","md5","sha1","sha256","sha512"],"category_key":"dev","category_name":"개발도구"},{"slug":"colorconvert","name":"색상 변환기","icon":"🎨","description":"HEX, RGB, HSL, CMYK 상호 변환","path":"tools/colorconvert.html","keywords":["hex","rgb","hsl","cmyk","color"],"category_key":"dev","category_name":"개발도구"},{"slug":"regextester","name":"정규식 테스트","icon":".*","description":"정규식 패턴 매칭과 치환 결과 확인","path":"tools/regextester.html","keywords":["regex","regexp","pattern","replace"],"category_key":"dev","category_name":"개발도구"},{"slug":"regexbuilder","name":"정규식 생성기","icon":"[ ]","description":"옵션 선택으로 정규식 패턴 생성","path":"tools/regexbuilder.html","keywords":["regex","builder","pattern","generator"],"category_key":"dev","category_name":"개발도구"},{"slug":"htmlpreview","name":"HTML 미리보기","icon":"<>","description":"HTML 코드 입력 후 즉시 렌더링","path":"tools/htmlpreview.html","keywords":["html","preview","iframe"],"category_key":"dev","category_name":"개발도구"},{"slug":"htmlentity","name":"HTML 엔티티 변환기","icon":"&;","description":"문자열과 HTML Entity 상호 변환","path":"tools/htmlentity.html","keywords":["htmlentity","entity","escape","unescape"],"category_key":"dev","category_name":"개발도구"},{"slug":"passwordgen","name":"비밀번호 생성기","icon":"🔐","description":"길이와 구성 조건을 정해 비밀번호 생성","path":"tools/passwordgen.html","keywords":["password","generator","random","secure"],"category_key":"dev","category_name":"개발도구"},{"slug":"jwtdecode","name":"JWT 디코더","icon":"JWT","description":"헤더와 페이로드를 읽기 쉽게 디코딩","path":"tools/jwtdecode.html","keywords":["jwt","token","decode","base64"],"category_key":"dev","category_name":"개발도구"},{"slug":"timestamputil","name":"Unix Timestamp 변환기","icon":"TS","description":"Timestamp와 날짜를 상호 변환","path":"tools/timestamputil.html","keywords":["timestamp","unix","date","time"],"category_key":"dev","category_name":"개발도구"},{"slug":"sqlformatter","name":"SQL 포맷터","icon":"SQL","description":"SQL 줄바꿈과 정리","path":"tools/sqlformatter.html","keywords":["sql","format","query"],"category_key":"dev","category_name":"개발도구"},{"slug":"xmlformatter","name":"XML 포맷터","icon":"XML","description":"XML 정렬과 압축","path":"tools/xmlformatter.html","keywords":["xml","format","pretty"],"category_key":"dev","category_name":"개발도구"},{"slug":"yamlformatter","name":"YAML 포맷터","icon":"YAML","description":"YAML 정렬과 JSON 변환","path":"tools/yamlformatter.html","keywords":["yaml","yml","format"],"category_key":"dev","category_name":"개발도구"},{"slug":"queryparser","name":"URL Query 파서","icon":"?=","description":"쿼리스트링을 키-값 목록으로 분해","path":"tools/queryparser.html","keywords":["query","url","params","parser"],"category_key":"dev","category_name":"개발도구"},{"slug":"useragent","name":"User-Agent 분석기","icon":"UA","description":"브라우저와 운영체제 문자열 분석","path":"tools/useragent.html","keywords":["useragent","browser","os"],"category_key":"dev","category_name":"개발도구"},{"slug":"cssgenerator","name":"CSS 그림자/그라디언트 생성기","icon":"CSS","description":"box-shadow와 gradient CSS 생성","path":"tools/cssgenerator.html","keywords":["css","shadow","gradient","generator"],"category_key":"dev","category_name":"개발도구"},{"slug":"codeformatter","name":"코드정렬","icon":"Code","description":"HTML, CSS, JavaScript, SQL, JSON, XML 코드를 읽기 쉽게 정렬합니다.","path":"tools/codeformatter.html","keywords":["code","formatter","beautifycode","codebeautify"],"category_key":"dev","category_name":"개발도구"},{"slug":"obfuscator","name":"코드 난독화 도구","icon":"OBF","description":"HTML, JavaScript, CSS, PHP 코드를 붙여넣고 난독화합니다.","path":"tools/obfuscator.html","keywords":["code","obfuscator","minify","javascript","php","css","html","난독화"],"category_key":"dev","category_name":"개발도구"},{"slug":"unitconvert","name":"단위 변환기","icon":"↔","description":"길이 단위를 mm, cm, m, inch, ft로 변환","path":"tools/unitconvert.html","keywords":["unit","mm","cm","inch","ft"],"category_key":"life","category_name":"일상도구"},{"slug":"datecalc","name":"날짜 계산기","icon":"◫","description":"기간 차이와 날짜 더하기/빼기 계산","path":"tools/datecalc.html","keywords":["date","days","calendar"],"category_key":"life","category_name":"일상도구"},{"slug":"ddaycalc","name":"디데이 계산기","icon":"D","description":"오늘 기준 남은 일수와 지난 일수 계산","path":"tools/ddaycalc.html","keywords":["dday","countdown","date"],"category_key":"life","category_name":"일상도구"},{"slug":"bmicalc","name":"BMI 계산기","icon":"BMI","description":"키와 몸무게 기준 BMI 계산","path":"tools/bmicalc.html","keywords":["bmi","body","weight","health"],"category_key":"life","category_name":"일상도구"},{"slug":"memo","name":"메모장","icon":"✎","description":"브라우저에 자동 저장되는 간단 메모","path":"tools/memo.html","keywords":["memo","note","localstorage"],"category_key":"life","category_name":"일상도구"},{"slug":"trackinglinks","name":"택배조회","icon":"🚚","description":"택배사 선택 후 송장번호로 바로 배송조회","path":"tools/trackinglinks.html","keywords":["delivery","tracking","courier","택배"],"category_key":"life","category_name":"일상도구"},{"slug":"myip","name":"내 아이피 조회","icon":"IP","description":"현재 접속 기준 IP와 전달 헤더 확인","path":"tools/myip.html","keywords":["ip","my ip","address","network"],"category_key":"life","category_name":"일상도구"},{"slug":"addresscleaner","name":"우편번호/주소 정리","icon":"〒","description":"우편번호와 주소 텍스트 정리","path":"tools/addresscleaner.html","keywords":["address","zipcode","postal"],"category_key":"life","category_name":"일상도구"},{"slug":"addresseng","name":"주소 영문변환","icon":"EN","description":"국문 주소를 영문 표기 참고용으로 변환","path":"tools/addresseng.html","keywords":["address","english","romanization","juso"],"category_key":"life","category_name":"일상도구"},{"slug":"randompicker","name":"랜덤 추첨기","icon":"🎲","description":"항목 목록에서 무작위 추첨","path":"tools/randompicker.html","keywords":["random","picker","draw","name"],"category_key":"life","category_name":"일상도구"},{"slug":"lotto","name":"랜덤 로또 번호 생성","icon":"6/45","description":"중복 없는 로또 번호 세트 생성","path":"tools/lotto.html","keywords":["lotto","random","number","lottery"],"category_key":"life","category_name":"일상도구"},{"slug":"textcleaner","name":"텍스트 줄바꿈 정리기","icon":"¶","description":"공백, 빈 줄, 중복 줄 정리","path":"tools/textcleaner.html","keywords":["text","clean","newline","trim"],"category_key":"life","category_name":"일상도구"},{"slug":"spellcheck","name":"맞춤법 검사기","icon":"맞춤","description":"검사 결과를 바로 적용하는 내부 교정형 맞춤법 검사","path":"tools/spellcheck.html","keywords":["spell","grammar","proofread","맞춤법","교정"],"category_key":"life","category_name":"일상도구"},{"slug":"koreandict","name":"국어사전","icon":"사전","description":"국어사전 검색과 공식 사전 바로가기","path":"tools/koreandict.html","keywords":["dictionary","korean","word","뜻풀이","국어사전"],"category_key":"life","category_name":"일상도구"},{"slug":"textcompare","name":"텍스트 비교기","icon":"≠","description":"두 텍스트를 줄 단위로 비교","path":"tools/textcompare.html","keywords":["diff","compare","text"],"category_key":"life","category_name":"일상도구"},{"slug":"charcounter","name":"문자수/바이트 계산기","icon":"字","description":"글자수, 단어수, 바이트를 계산","path":"tools/charcounter.html","keywords":["text","count","byte","character"],"category_key":"life","category_name":"일상도구"},{"slug":"casetransform","name":"대소문자 변환기","icon":"Aa","description":"대문자, 소문자, 제목형으로 변환","path":"tools/casetransform.html","keywords":["uppercase","lowercase","titlecase"],"category_key":"life","category_name":"일상도구"},{"slug":"linesdedupe","name":"중복 줄 제거기","icon":"⊖","description":"텍스트 중복 줄 제거와 정렬","path":"tools/linesdedupe.html","keywords":["dedupe","unique","lines","sort"],"category_key":"life","category_name":"일상도구"},{"slug":"imageresizer","name":"이미지 리사이즈","icon":"🖼","description":"이미지 업로드 후 크기 조절 및 저장","path":"tools/imageresizer.html","keywords":["image","resize","jpg","png","webp"],"category_key":"life","category_name":"일상도구"},{"slug":"imagecompress","name":"이미지 압축","icon":"ZIP","description":"JPG/PNG/WebP 이미지 용량 줄이기","path":"tools/imagecompress.html","keywords":["image","compress","jpg","png","webp"],"category_key":"life","category_name":"일상도구"},{"slug":"webpconvert","name":"JPG/PNG ↔ WebP 변환","icon":"W","description":"이미지를 WebP 또는 PNG로 변환","path":"tools/webpconvert.html","keywords":["image","webp","png","jpg","convert"],"category_key":"life","category_name":"일상도구"},{"slug":"imagecrop","name":"이미지 크롭","icon":"✂","description":"이미지를 비율에 맞춰 잘라내기","path":"tools/imagecrop.html","keywords":["image","crop","ratio"],"category_key":"life","category_name":"일상도구"},{"slug":"imagetopdf","name":"JPG/PNG to PDF","icon":"PDF","description":"이미지를 PDF 파일로 묶어서 저장","path":"tools/imagetopdf.html","keywords":["image","pdf","jpg","png"],"category_key":"life","category_name":"일상도구"},{"slug":"pdfmerge","name":"PDF 병합","icon":"PDF+","description":"여러 PDF를 하나로 병합","path":"tools/pdfmerge.html","keywords":["pdf","merge","combine"],"category_key":"life","category_name":"일상도구"},{"slug":"pdfsplit","name":"PDF 분할","icon":"PDF/","description":"선택한 페이지 범위로 PDF 분할","path":"tools/pdfsplit.html","keywords":["pdf","split","pages"],"category_key":"life","category_name":"일상도구"},{"slug":"pdfdelete","name":"PDF 페이지 삭제","icon":"PDF-","description":"선택한 페이지를 제외한 PDF 저장","path":"tools/pdfdelete.html","keywords":["pdf","delete","remove","pages"],"category_key":"life","category_name":"일상도구"},{"slug":"pdfrotate","name":"PDF 회전","icon":"⟳PDF","description":"PDF 페이지를 90도 단위로 회전","path":"tools/pdfrotate.html","keywords":["pdf","rotate"],"category_key":"life","category_name":"일상도구"},{"slug":"qrreader","name":"QR 스캔 결과 읽기","icon":"QR","description":"QR 이미지를 읽어 텍스트 추출","path":"tools/qrreader.html","keywords":["qr","scan","decode","reader"],"category_key":"life","category_name":"일상도구"},{"slug":"numberformat","name":"숫자 포맷터","icon":"1,2","description":"숫자, 금액, 쉼표 형식 정리","path":"tools/numberformat.html","keywords":["number","comma","price","money"],"category_key":"life","category_name":"일상도구"},{"slug":"timecalc","name":"시간 계산기","icon":"⏱","description":"시작/종료/휴게시간 기준 총 시간 계산","path":"tools/timecalc.html","keywords":["time","hours","work","duration"],"category_key":"life","category_name":"일상도구"},{"slug":"filesizecalc","name":"파일 용량 계산기","icon":"MB","description":"KB, MB, GB 단위 환산","path":"tools/filesizecalc.html","keywords":["file","size","kb","mb","gb"],"category_key":"life","category_name":"일상도구"},{"slug":"salarycalc","name":"연봉 계산기","icon":"연봉","description":"연봉 기준 월 환산 금액 계산","path":"tools/salarycalc.html","keywords":["salary","annual","pay","year"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"monthlypaycalc","name":"월급 계산기","icon":"월급","description":"시급/일급 기준 월급과 총액 계산","path":"tools/monthlypaycalc.html","keywords":["monthly","wage","hourly","salary"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"retirementcalc","name":"퇴직금 계산기","icon":"퇴직","description":"평균임금 기준 예상 퇴직금 계산","path":"tools/retirementcalc.html","keywords":["retirement","severance","퇴직금","average"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"overtimecalc","name":"야근/추가수당 계산기","icon":"+수당","description":"연장, 야간, 휴일 수당 계산","path":"tools/overtimecalc.html","keywords":["overtime","night","holiday","allowance"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"margincalc","name":"마진 계산기","icon":"마진","description":"생산, 판매, 정산 기준 손익과 분기점 계산","path":"tools/margincalc.html","keywords":["margin","profit","break-even","settlement"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"discountcalc","name":"할인율 계산기","icon":"할인","description":"정가, 할인율, 판매가 계산","path":"tools/discountcalc.html","keywords":["discount","sale","percent","price"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"inventorycalc","name":"재고 입출고 계산기","icon":"재고","description":"입고, 출고, 현재고 계산","path":"tools/inventorycalc.html","keywords":["inventory","stock","in","out"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"bizregcheck","name":"사업자등록번호 검사기","icon":"사업","description":"사업자등록번호 형식과 체크섬 검사","path":"tools/bizregcheck.html","keywords":["business","registration","사업자등록번호","검사"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"rrncheck","name":"주민등록번호 마스킹/검증기","icon":"주민","description":"주민등록번호 마스킹과 체크숫자 검증","path":"tools/rrncheck.html","keywords":["rrn","resident","주민등록번호","mask"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"receiptcheck","name":"영수증 합계 검산기","icon":"합계","description":"영수증 항목을 합산하고 차이를 확인","path":"tools/receiptcheck.html","keywords":["receipt","sum","total","검산"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"timesheetcalc","name":"근무표 자동 시간 합산기","icon":"근무","description":"근무표 행별 시간과 총 시간을 자동 합산","path":"tools/timesheetcalc.html","keywords":["timesheet","work","hours","sum"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"imagebatchrename","name":"이미지 일괄 파일명 + 순번 부여기","icon":"IMG","description":"이미지 파일명을 일괄 정리하고 순번 ZIP 저장","path":"tools/imagebatchrename.html","keywords":["image","rename","batch","zip"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"barcodebulk","name":"품번 바코드 이미지 일괄 생성 저장","icon":"▥","description":"여러 품번을 바코드 PNG로 묶음 생성","path":"tools/barcodebulk.html","keywords":["barcode","bulk","zip","품번"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"qrbulk","name":"QR 코드 이미지 일괄 생성 저장","icon":"▣","description":"여러 값으로 QR 이미지 ZIP 생성","path":"tools/qrbulk.html","keywords":["qr","bulk","zip","qrcode"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"barcode","name":"바코드 생성기","icon":"|||","description":"여러 바코드 형식 생성과 PNG 저장","path":"tools/barcode.html","keywords":["barcode","code128","ean","upc"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"qrcode","name":"QR 코드 생성기","icon":"▣","description":"단일 QR 코드 생성과 PNG 저장","path":"tools/qrcode.html","keywords":["qrcode","qr","png"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"ordercleaner","name":"발주서 텍스트 정리","icon":"🧾","description":"발주서 텍스트 줄 정리와 구분자 정규화","path":"tools/ordercleaner.html","keywords":["order","clean","purchase","text"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"inventorysplitter","name":"재고코드 분리기","icon":"≡","description":"재고코드를 접두/숫자/접미로 분리","path":"tools/inventorysplitter.html","keywords":["inventory","sku","split","code"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"optioncleaner","name":"옵션명 정리기","icon":"옵션","description":"옵션 문구 정리와 중복 제거","path":"tools/optioncleaner.html","keywords":["option","clean","variant","name"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"optioncombiner","name":"옵션 조합 생성기","icon":"조합","description":"색상, 사이즈 등 조합 목록 생성","path":"tools/optioncombiner.html","keywords":["option","combination","variant","sku"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"deliverymapping","name":"택배 일괄폼 생성기","icon":"택배","description":"주문 엑셀을 묶음 배송 기준으로 정리하고 택배 일괄폼 XLSX로 변환","path":"tools/deliverymapping.html","keywords":["delivery","parcel","excel","batch","xlsx","택배","일괄폼"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"trackingnumbercleaner","name":"송장번호 정리기","icon":"송장","description":"숫자만 추출, 중복 제거, 줄 정리","path":"tools/trackingnumbercleaner.html","keywords":["tracking","invoice","number","clean"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"sizechart","name":"사이즈표 생성기","icon":"SIZE","description":"사이즈표를 표 형태로 빠르게 생성","path":"tools/sizechart.html","keywords":["size","chart","table","wear"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"itemcoderule","name":"품목코드 규칙 생성기","icon":"SKU","description":"코드 규칙과 예시 품목코드 생성","path":"tools/itemcoderule.html","keywords":["itemcode","sku","rule","generator"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"csvtsv","name":"CSV/TSV 변환기","icon":"CSV","description":"CSV와 TSV 텍스트 상호 변환","path":"tools/csvtsv.html","keywords":["csv","tsv","convert"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"filenamecleaner","name":"파일명 일괄 정리기","icon":"FILE","description":"금지문자 제거와 파일명 정리","path":"tools/filenamecleaner.html","keywords":["filename","batch","clean"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"textreplace","name":"문자열 일괄 치환기","icon":"TXT","description":"여러 줄 문자열 일괄 치환","path":"tools/textreplace.html","keywords":["replace","batch","string"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"vatcalc","name":"부가세 계산기","icon":"VAT","description":"공급가, 합계, 부가세를 빠르게 계산","path":"tools/vatcalc.html","keywords":["vat","tax","price","부가세"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"percentcalc","name":"비율 계산기","icon":"%","description":"증감률, 할인율, 비중 계산","path":"tools/percentcalc.html","keywords":["percent","ratio","discount","rate"],"category_key":"work","category_name":"실무/업무도구"}]};
+window.WOOLTOOL = window.WOONIVERSE_TOOLS;
+</script>
+<script src="../assets/js/common.js"></script>
+</body>
+</html>

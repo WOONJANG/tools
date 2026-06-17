@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>이미지 압축 | WOONIVERSE TOOLS</title>
+<meta content="이미지 압축 - JPG/PNG/WebP 이미지 용량 줄이기. 설치 없이 브라우저에서 바로 사용하는 무료 일상도구입니다." name="description"/>
+<meta content="이미지 압축, 일상도구, WOONIVERSE TOOLS, image, compress, jpg, png, webp" name="keywords"/>
+<meta content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" name="robots"/>
+
+<meta content="website" property="og:type"/>
+<meta content="WOONIVERSE TOOLS" property="og:site_name"/>
+<meta content="이미지 압축 | WOONIVERSE TOOLS" property="og:title"/>
+<meta content="이미지 압축 - JPG/PNG/WebP 이미지 용량 줄이기. 설치 없이 브라우저에서 바로 사용하는 무료 일상도구입니다." property="og:description"/>
+
+<meta content="summary" name="twitter:card"/>
+<meta content="이미지 압축 | WOONIVERSE TOOLS" name="twitter:title"/>
+<meta content="이미지 압축 - JPG/PNG/WebP 이미지 용량 줄이기. 설치 없이 브라우저에서 바로 사용하는 무료 일상도구입니다." name="twitter:description"/>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4564147296601286"></script>
+<link href="../assets/css/style.css" rel="stylesheet"/>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WD7Z8QWR');</script>
+<!-- End Google Tag Manager -->
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-9MPL8Q9FFX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9MPL8Q9FFX');
+</script>
+<script>
+    window.WoolToolCommon = window.WoolToolCommon || {
+        copyText: function (value) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                return navigator.clipboard.writeText(String(value));
+            }
+            var ta = document.createElement('textarea');
+            ta.value = String(value);
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+            return Promise.resolve();
+        },
+        downloadDataUrl: function (filename, dataUrl) {
+            var a = document.createElement('a');
+            a.href = dataUrl;
+            a.download = filename;
+            a.click();
+        },
+        downloadBlob: function (filename, blob) {
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        },
+        setMessage: function (element, type, text) {
+            if (!element) return;
+            element.className = 'notice ' + (type || '');
+            element.textContent = text;
+            element.classList.remove('hidden');
+        },
+        clearMessage: function (element) {
+            if (!element) return;
+            element.className = 'notice hidden';
+            element.textContent = '';
+        },
+        sanitizeFilename: function (name) {
+            return String(name || 'item')
+                .replace(/[\/:*?"<>|]+/g, '-')
+                .replace(/\s+/g, '_')
+                .replace(/_+/g, '_')
+                .replace(/^[_\-.]+|[_\-.]+$/g, '') || 'item';
+        }
+    };
+    </script>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4516963852465500"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"WOONIVERSE TOOLS","url":"https://wooniverse950518.github.io/tools/","inLanguage":"ko-KR","description":"WOONIVERSE TOOLS는 바코드 생성기, QR 코드 생성기, PDF 병합, 이미지 압축, 계산기 등 개발, 일상, 실무에 바로 쓰는 무료 웹 도구 모음입니다."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"이미지 압축","url":"https://wooniverse950518.github.io/tools/tools/imagecompress.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript and a modern web browser","inLanguage":"ko-KR","description":"이미지 압축 - JPG/PNG/WebP 이미지 용량 줄이기. 설치 없이 브라우저에서 바로 사용하는 무료 일상도구입니다.","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WOONIVERSE TOOLS","item":"https://wooniverse950518.github.io/tools/"},{"@type":"ListItem","position":2,"name":"일상도구","item":"https://wooniverse950518.github.io/tools/"},{"@type":"ListItem","position":3,"name":"이미지 압축","item":"https://wooniverse950518.github.io/tools/tools/imagecompress.html"}]}</script>
+</head>
+<body class="" data-tool-slug="imagecompress">
+<div class="site-shell">
+<header class="topbar">
+<div class="topbar__inner">
+<a aria-label="WOONIVERSE TOOLS 홈" class="brand" href="../index.html">
+<span class="brand__mark">W</span>
+<strong class="brand__text">WOONIVERSE TOOLS</strong>
+</a>
+<nav aria-label="상단 메뉴" class="gnb">
+<div class="gnb-item gnb-item--home">
+<a class="gnb-link" href="../index.html">홈</a>
+</div>
+<div class="gnb-item">
+<button aria-controls="menu-dev" aria-expanded="false" class="gnb-trigger" data-menu-toggle="dev" type="button">
+                            개발도구                        </button>
+<div class="gnb-dropdown" id="menu-dev">
+<div class="gnb-dropdown__inner">
+<a class="gnb-dropdown__link" href="../tools/base64.html">
+<strong>Base64 인코더/디코더</strong>
+<span>텍스트 Base64 인코딩 및 디코딩</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/urlencode.html">
+<strong>URL 인코더/디코더</strong>
+<span>URL 문자열 인코딩과 디코딩</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/jsonformatter.html">
+<strong>JSON 포맷터</strong>
+<span>JSON 정렬, 압축, 유효성 검사</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/uuidgen.html">
+<strong>UUID 생성기</strong>
+<span>UUID v4 여러 개 생성</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/hashgen.html">
+<strong>해시 생성기</strong>
+<span>MD5, SHA-1, SHA-256, SHA-512 해시 생성</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/colorconvert.html">
+<strong>색상 변환기</strong>
+<span>HEX, RGB, HSL, CMYK 상호 변환</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/regextester.html">
+<strong>정규식 테스트</strong>
+<span>정규식 패턴 매칭과 치환 결과 확인</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/regexbuilder.html">
+<strong>정규식 생성기</strong>
+<span>옵션 선택으로 정규식 패턴 생성</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/htmlpreview.html">
+<strong>HTML 미리보기</strong>
+<span>HTML 코드 입력 후 즉시 렌더링</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/htmlentity.html">
+<strong>HTML 엔티티 변환기</strong>
+<span>문자열과 HTML Entity 상호 변환</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/passwordgen.html">
+<strong>비밀번호 생성기</strong>
+<span>길이와 구성 조건을 정해 비밀번호 생성</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/jwtdecode.html">
+<strong>JWT 디코더</strong>
+<span>헤더와 페이로드를 읽기 쉽게 디코딩</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/timestamputil.html">
+<strong>Unix Timestamp 변환기</strong>
+<span>Timestamp와 날짜를 상호 변환</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/sqlformatter.html">
+<strong>SQL 포맷터</strong>
+<span>SQL 줄바꿈과 정리</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/xmlformatter.html">
+<strong>XML 포맷터</strong>
+<span>XML 정렬과 압축</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/yamlformatter.html">
+<strong>YAML 포맷터</strong>
+<span>YAML 정렬과 JSON 변환</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/queryparser.html">
+<strong>URL Query 파서</strong>
+<span>쿼리스트링을 키-값 목록으로 분해</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/useragent.html">
+<strong>User-Agent 분석기</strong>
+<span>브라우저와 운영체제 문자열 분석</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/cssgenerator.html">
+<strong>CSS 그림자/그라디언트 생성기</strong>
+<span>box-shadow와 gradient CSS 생성</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/codeformatter.html">
+<strong>코드정렬</strong>
+<span>HTML, CSS, JavaScript, SQL, JSON, XML 코드를 읽기 쉽게 정렬합니다.</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/obfuscator.html">
+<strong>코드 난독화 도구</strong>
+<span>HTML, JavaScript, CSS, PHP 코드를 붙여넣고 난독화합니다.</span>
+</a>
+</div>
+</div>
+</div>
+<div class="gnb-item">
+<button aria-controls="menu-life" aria-expanded="false" class="gnb-trigger" data-menu-toggle="life" type="button">
+                            일상도구                        </button>
+<div class="gnb-dropdown" id="menu-life">
+<div class="gnb-dropdown__inner">
+<a class="gnb-dropdown__link" href="../tools/unitconvert.html">
+<strong>단위 변환기</strong>
+<span>길이 단위를 mm, cm, m, inch, ft로 변환</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/datecalc.html">
+<strong>날짜 계산기</strong>
+<span>기간 차이와 날짜 더하기/빼기 계산</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/ddaycalc.html">
+<strong>디데이 계산기</strong>
+<span>오늘 기준 남은 일수와 지난 일수 계산</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/bmicalc.html">
+<strong>BMI 계산기</strong>
+<span>키와 몸무게 기준 BMI 계산</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/memo.html">
+<strong>메모장</strong>
+<span>브라우저에 자동 저장되는 간단 메모</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/trackinglinks.html">
+<strong>택배조회</strong>
+<span>택배사 선택 후 송장번호로 바로 배송조회</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/myip.html">
+<strong>내 아이피 조회</strong>
+<span>현재 접속 기준 IP와 전달 헤더 확인</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/addresscleaner.html">
+<strong>우편번호/주소 정리</strong>
+<span>우편번호와 주소 텍스트 정리</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/addresseng.html">
+<strong>주소 영문변환</strong>
+<span>국문 주소를 영문 표기 참고용으로 변환</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/randompicker.html">
+<strong>랜덤 추첨기</strong>
+<span>항목 목록에서 무작위 추첨</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/lotto.html">
+<strong>랜덤 로또 번호 생성</strong>
+<span>중복 없는 로또 번호 세트 생성</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/textcleaner.html">
+<strong>텍스트 줄바꿈 정리기</strong>
+<span>공백, 빈 줄, 중복 줄 정리</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/spellcheck.html">
+<strong>맞춤법 검사기</strong>
+<span>검사 결과를 바로 적용하는 내부 교정형 맞춤법 검사</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/koreandict.html">
+<strong>국어사전</strong>
+<span>국어사전 검색과 공식 사전 바로가기</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/textcompare.html">
+<strong>텍스트 비교기</strong>
+<span>두 텍스트를 줄 단위로 비교</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/charcounter.html">
+<strong>문자수/바이트 계산기</strong>
+<span>글자수, 단어수, 바이트를 계산</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/casetransform.html">
+<strong>대소문자 변환기</strong>
+<span>대문자, 소문자, 제목형으로 변환</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/linesdedupe.html">
+<strong>중복 줄 제거기</strong>
+<span>텍스트 중복 줄 제거와 정렬</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/imageresizer.html">
+<strong>이미지 리사이즈</strong>
+<span>이미지 업로드 후 크기 조절 및 저장</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/imagecompress.html">
+<strong>이미지 압축</strong>
+<span>JPG/PNG/WebP 이미지 용량 줄이기</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/webpconvert.html">
+<strong>JPG/PNG ↔ WebP 변환</strong>
+<span>이미지를 WebP 또는 PNG로 변환</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/imagecrop.html">
+<strong>이미지 크롭</strong>
+<span>이미지를 비율에 맞춰 잘라내기</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/imagetopdf.html">
+<strong>JPG/PNG to PDF</strong>
+<span>이미지를 PDF 파일로 묶어서 저장</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/pdfmerge.html">
+<strong>PDF 병합</strong>
+<span>여러 PDF를 하나로 병합</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/pdfsplit.html">
+<strong>PDF 분할</strong>
+<span>선택한 페이지 범위로 PDF 분할</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/pdfdelete.html">
+<strong>PDF 페이지 삭제</strong>
+<span>선택한 페이지를 제외한 PDF 저장</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/pdfrotate.html">
+<strong>PDF 회전</strong>
+<span>PDF 페이지를 90도 단위로 회전</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/qrreader.html">
+<strong>QR 스캔 결과 읽기</strong>
+<span>QR 이미지를 읽어 텍스트 추출</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/numberformat.html">
+<strong>숫자 포맷터</strong>
+<span>숫자, 금액, 쉼표 형식 정리</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/timecalc.html">
+<strong>시간 계산기</strong>
+<span>시작/종료/휴게시간 기준 총 시간 계산</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/filesizecalc.html">
+<strong>파일 용량 계산기</strong>
+<span>KB, MB, GB 단위 환산</span>
+</a>
+</div>
+</div>
+</div>
+<div class="gnb-item">
+<button aria-controls="menu-work" aria-expanded="false" class="gnb-trigger" data-menu-toggle="work" type="button">
+                            실무/업무도구                        </button>
+<div class="gnb-dropdown" id="menu-work">
+<div class="gnb-dropdown__inner">
+<a class="gnb-dropdown__link" href="../tools/salarycalc.html">
+<strong>연봉 계산기</strong>
+<span>연봉 기준 월 환산 금액 계산</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/monthlypaycalc.html">
+<strong>월급 계산기</strong>
+<span>시급/일급 기준 월급과 총액 계산</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/retirementcalc.html">
+<strong>퇴직금 계산기</strong>
+<span>평균임금 기준 예상 퇴직금 계산</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/overtimecalc.html">
+<strong>야근/추가수당 계산기</strong>
+<span>연장, 야간, 휴일 수당 계산</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/margincalc.html">
+<strong>마진 계산기</strong>
+<span>생산, 판매, 정산 기준 손익과 분기점 계산</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/discountcalc.html">
+<strong>할인율 계산기</strong>
+<span>정가, 할인율, 판매가 계산</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/inventorycalc.html">
+<strong>재고 입출고 계산기</strong>
+<span>입고, 출고, 현재고 계산</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/bizregcheck.html">
+<strong>사업자등록번호 검사기</strong>
+<span>사업자등록번호 형식과 체크섬 검사</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/rrncheck.html">
+<strong>주민등록번호 마스킹/검증기</strong>
+<span>주민등록번호 마스킹과 체크숫자 검증</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/receiptcheck.html">
+<strong>영수증 합계 검산기</strong>
+<span>영수증 항목을 합산하고 차이를 확인</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/timesheetcalc.html">
+<strong>근무표 자동 시간 합산기</strong>
+<span>근무표 행별 시간과 총 시간을 자동 합산</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/imagebatchrename.html">
+<strong>이미지 일괄 파일명 + 순번 부여기</strong>
+<span>이미지 파일명을 일괄 정리하고 순번 ZIP 저장</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/barcodebulk.html">
+<strong>품번 바코드 이미지 일괄 생성 저장</strong>
+<span>여러 품번을 바코드 PNG로 묶음 생성</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/qrbulk.html">
+<strong>QR 코드 이미지 일괄 생성 저장</strong>
+<span>여러 값으로 QR 이미지 ZIP 생성</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/barcode.html">
+<strong>바코드 생성기</strong>
+<span>여러 바코드 형식 생성과 PNG 저장</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/qrcode.html">
+<strong>QR 코드 생성기</strong>
+<span>단일 QR 코드 생성과 PNG 저장</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/ordercleaner.html">
+<strong>발주서 텍스트 정리</strong>
+<span>발주서 텍스트 줄 정리와 구분자 정규화</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/inventorysplitter.html">
+<strong>재고코드 분리기</strong>
+<span>재고코드를 접두/숫자/접미로 분리</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/optioncleaner.html">
+<strong>옵션명 정리기</strong>
+<span>옵션 문구 정리와 중복 제거</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/optioncombiner.html">
+<strong>옵션 조합 생성기</strong>
+<span>색상, 사이즈 등 조합 목록 생성</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/deliverymapping.html">
+<strong>택배 일괄폼 생성기</strong>
+<span>주문 엑셀을 묶음 배송 기준으로 정리하고 택배 일괄폼 XLSX로 변환</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/trackingnumbercleaner.html">
+<strong>송장번호 정리기</strong>
+<span>숫자만 추출, 중복 제거, 줄 정리</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/sizechart.html">
+<strong>사이즈표 생성기</strong>
+<span>사이즈표를 표 형태로 빠르게 생성</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/itemcoderule.html">
+<strong>품목코드 규칙 생성기</strong>
+<span>코드 규칙과 예시 품목코드 생성</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/csvtsv.html">
+<strong>CSV/TSV 변환기</strong>
+<span>CSV와 TSV 텍스트 상호 변환</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/filenamecleaner.html">
+<strong>파일명 일괄 정리기</strong>
+<span>금지문자 제거와 파일명 정리</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/textreplace.html">
+<strong>문자열 일괄 치환기</strong>
+<span>여러 줄 문자열 일괄 치환</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/vatcalc.html">
+<strong>부가세 계산기</strong>
+<span>공급가, 합계, 부가세를 빠르게 계산</span>
+</a>
+<a class="gnb-dropdown__link" href="../tools/percentcalc.html">
+<strong>비율 계산기</strong>
+<span>증감률, 할인율, 비중 계산</span>
+</a>
+</div>
+</div>
+</div>
+</nav>
+<div class="global-search-wrap">
+<input autocomplete="off" class="global-search" id="globalToolSearch" placeholder="도구 검색" type="search"/>
+<div class="search-dropdown" id="searchDropdown"></div>
+</div>
+</div>
+</header>
+<main class="page-main">
+<div class="tool-panel"><div class="tool-header"><h1>이미지 압축</h1><p>이미지 품질을 조절해 용량을 줄입니다.</p></div><div class="form-grid"><div class="field"><label>이미지 파일</label><input accept="image/*" id="icpFile" type="file"/></div><div class="field"><label>품질(0~1)</label><input id="icpQuality" max="1" min="0.1" step="0.05" type="range" value="0.75"/></div></div><div class="tool-actions"><button class="btn-primary" id="icpRun">압축 저장</button></div><div class="cards-grid" id="icpInfo"></div><canvas id="icpCanvas" style="display:none"></canvas></div><section class="adfit-group">
+<div class="adfit-center-wrap adfit-center-wrap--wide">
+<div class="adfit-slot adfit-slot--wide">
+<ins class="kakao_ad_area" data-ad-height="90" data-ad-unit="DAN-VsJV4IQ44os8Khh3" data-ad-width="728" style="display:none;"></ins>
+</div>
+</div>
+<section class="section section--soft section--compact-gap">
+<div class="section-head compact">
+<div>
+<h2>같이 쓰기 좋은 도구</h2>
+<p>현재 도구와 함께 많이 쓰는 기능입니다.</p>
+</div>
+</div>
+<div class="tool-grid tool-grid--compact">
+<a class="tool-card tool-card--mini" href="../tools/base64.html">
+<div class="tool-card__icon">⌘</div>
+<h3>Base64 인코더/디코더</h3>
+<p>텍스트 Base64 인코딩 및 디코딩</p>
+</a>
+<a class="tool-card tool-card--mini" href="../tools/urlencode.html">
+<div class="tool-card__icon">⇄</div>
+<h3>URL 인코더/디코더</h3>
+<p>URL 문자열 인코딩과 디코딩</p>
+</a>
+<a class="tool-card tool-card--mini" href="../tools/jsonformatter.html">
+<div class="tool-card__icon">{ }</div>
+<h3>JSON 포맷터</h3>
+<p>JSON 정렬, 압축, 유효성 검사</p>
+</a>
+</div>
+</section>
+<div class="adfit-center-wrap">
+<div class="adfit-slot adfit-slot--rectangle">
+<ins class="kakao_ad_area" data-ad-height="250" data-ad-unit="DAN-CoukCOd8K1xiF99g" data-ad-width="300" style="display:none;"></ins>
+</div>
+</div>
+</section>
+<script>(function(){var img=new Image(), file; icpFile.onchange=function(e){file=e.target.files[0]; if(!file) return; var url=URL.createObjectURL(file); img.onload=function(){icpInfo.innerHTML='<div class="stat-card"><strong>'+img.width+'×'+img.height+'</strong><span>원본 크기</span></div><div class="stat-card"><strong>'+Math.round(file.size/1024)+' KB</strong><span>원본 용량</span></div>';}; img.src=url;}; icpRun.onclick=function(){if(!file) return; var c=icpCanvas, ctx=c.getContext('2d'); c.width=img.width; c.height=img.height; ctx.drawImage(img,0,0); c.toBlob(function(blob){WoolToolCommon.downloadBlob('compressed.jpg',blob); icpInfo.innerHTML += '<div class="stat-card"><strong>'+Math.round(blob.size/1024)+' KB</strong><span>압축 용량</span></div>';}, 'image/jpeg', parseFloat(icpQuality.value));};})();</script> </main>
+<div aria-hidden="true" class="floating-ad-layer">
+<aside aria-label="좌측 세로 광고" class="floating-ad floating-ad--vertical floating-ad--left">
+<ins class="kakao_ad_area" data-ad-height="600" data-ad-unit="DAN-hvnp7bDo9Z9DrS72" data-ad-width="160" style="display:none;"></ins>
+</aside>
+<aside aria-label="우측 세로 광고" class="floating-ad floating-ad--vertical floating-ad--right">
+<ins class="kakao_ad_area" data-ad-height="600" data-ad-unit="DAN-8OLirczFz3XHm2Ow" data-ad-width="160" style="display:none;"></ins>
+</aside>
+<div aria-label="모바일 하단 광고" class="floating-ad-mobile">
+<ins class="kakao_ad_area" data-ad-height="100" data-ad-unit="DAN-qsOMdw33DMRqUXFf" data-ad-width="320" style="display:none;"></ins>
+</div>
+</div>
+<script async="" src="//t1.kakaocdn.net/kas/static/ba.min.js" type="text/javascript"></script>
+<footer class="site-footer">
+<div class="site-footer__inner">
+<p>© 2026 WOONIVERSE TOOLS</p>
+<p style="display:none;"><a href="../sitemap.xml">XML Sitemap</a></p>
+</div>
+</footer>
+</div>
+<script>
+window.WOONIVERSE_TOOLS = {
+    baseUrl: "../",
+    tools: [{"slug":"base64","name":"Base64 인코더/디코더","icon":"⌘","description":"텍스트 Base64 인코딩 및 디코딩","path":"tools/base64.html","keywords":["base64","encode","decode"],"category_key":"dev","category_name":"개발도구"},{"slug":"urlencode","name":"URL 인코더/디코더","icon":"⇄","description":"URL 문자열 인코딩과 디코딩","path":"tools/urlencode.html","keywords":["url","encode","decode","query"],"category_key":"dev","category_name":"개발도구"},{"slug":"jsonformatter","name":"JSON 포맷터","icon":"{ }","description":"JSON 정렬, 압축, 유효성 검사","path":"tools/jsonformatter.html","keywords":["json","format","beautify","minify"],"category_key":"dev","category_name":"개발도구"},{"slug":"uuidgen","name":"UUID 생성기","icon":"◎","description":"UUID v4 여러 개 생성","path":"tools/uuidgen.html","keywords":["uuid","guid","random"],"category_key":"dev","category_name":"개발도구"},{"slug":"hashgen","name":"해시 생성기","icon":"#","description":"MD5, SHA-1, SHA-256, SHA-512 해시 생성","path":"tools/hashgen.html","keywords":["hash","md5","sha1","sha256","sha512"],"category_key":"dev","category_name":"개발도구"},{"slug":"colorconvert","name":"색상 변환기","icon":"🎨","description":"HEX, RGB, HSL, CMYK 상호 변환","path":"tools/colorconvert.html","keywords":["hex","rgb","hsl","cmyk","color"],"category_key":"dev","category_name":"개발도구"},{"slug":"regextester","name":"정규식 테스트","icon":".*","description":"정규식 패턴 매칭과 치환 결과 확인","path":"tools/regextester.html","keywords":["regex","regexp","pattern","replace"],"category_key":"dev","category_name":"개발도구"},{"slug":"regexbuilder","name":"정규식 생성기","icon":"[ ]","description":"옵션 선택으로 정규식 패턴 생성","path":"tools/regexbuilder.html","keywords":["regex","builder","pattern","generator"],"category_key":"dev","category_name":"개발도구"},{"slug":"htmlpreview","name":"HTML 미리보기","icon":"<>","description":"HTML 코드 입력 후 즉시 렌더링","path":"tools/htmlpreview.html","keywords":["html","preview","iframe"],"category_key":"dev","category_name":"개발도구"},{"slug":"htmlentity","name":"HTML 엔티티 변환기","icon":"&;","description":"문자열과 HTML Entity 상호 변환","path":"tools/htmlentity.html","keywords":["htmlentity","entity","escape","unescape"],"category_key":"dev","category_name":"개발도구"},{"slug":"passwordgen","name":"비밀번호 생성기","icon":"🔐","description":"길이와 구성 조건을 정해 비밀번호 생성","path":"tools/passwordgen.html","keywords":["password","generator","random","secure"],"category_key":"dev","category_name":"개발도구"},{"slug":"jwtdecode","name":"JWT 디코더","icon":"JWT","description":"헤더와 페이로드를 읽기 쉽게 디코딩","path":"tools/jwtdecode.html","keywords":["jwt","token","decode","base64"],"category_key":"dev","category_name":"개발도구"},{"slug":"timestamputil","name":"Unix Timestamp 변환기","icon":"TS","description":"Timestamp와 날짜를 상호 변환","path":"tools/timestamputil.html","keywords":["timestamp","unix","date","time"],"category_key":"dev","category_name":"개발도구"},{"slug":"sqlformatter","name":"SQL 포맷터","icon":"SQL","description":"SQL 줄바꿈과 정리","path":"tools/sqlformatter.html","keywords":["sql","format","query"],"category_key":"dev","category_name":"개발도구"},{"slug":"xmlformatter","name":"XML 포맷터","icon":"XML","description":"XML 정렬과 압축","path":"tools/xmlformatter.html","keywords":["xml","format","pretty"],"category_key":"dev","category_name":"개발도구"},{"slug":"yamlformatter","name":"YAML 포맷터","icon":"YAML","description":"YAML 정렬과 JSON 변환","path":"tools/yamlformatter.html","keywords":["yaml","yml","format"],"category_key":"dev","category_name":"개발도구"},{"slug":"queryparser","name":"URL Query 파서","icon":"?=","description":"쿼리스트링을 키-값 목록으로 분해","path":"tools/queryparser.html","keywords":["query","url","params","parser"],"category_key":"dev","category_name":"개발도구"},{"slug":"useragent","name":"User-Agent 분석기","icon":"UA","description":"브라우저와 운영체제 문자열 분석","path":"tools/useragent.html","keywords":["useragent","browser","os"],"category_key":"dev","category_name":"개발도구"},{"slug":"cssgenerator","name":"CSS 그림자/그라디언트 생성기","icon":"CSS","description":"box-shadow와 gradient CSS 생성","path":"tools/cssgenerator.html","keywords":["css","shadow","gradient","generator"],"category_key":"dev","category_name":"개발도구"},{"slug":"codeformatter","name":"코드정렬","icon":"Code","description":"HTML, CSS, JavaScript, SQL, JSON, XML 코드를 읽기 쉽게 정렬합니다.","path":"tools/codeformatter.html","keywords":["code","formatter","beautifycode","codebeautify"],"category_key":"dev","category_name":"개발도구"},{"slug":"obfuscator","name":"코드 난독화 도구","icon":"OBF","description":"HTML, JavaScript, CSS, PHP 코드를 붙여넣고 난독화합니다.","path":"tools/obfuscator.html","keywords":["code","obfuscator","minify","javascript","php","css","html","난독화"],"category_key":"dev","category_name":"개발도구"},{"slug":"unitconvert","name":"단위 변환기","icon":"↔","description":"길이 단위를 mm, cm, m, inch, ft로 변환","path":"tools/unitconvert.html","keywords":["unit","mm","cm","inch","ft"],"category_key":"life","category_name":"일상도구"},{"slug":"datecalc","name":"날짜 계산기","icon":"◫","description":"기간 차이와 날짜 더하기/빼기 계산","path":"tools/datecalc.html","keywords":["date","days","calendar"],"category_key":"life","category_name":"일상도구"},{"slug":"ddaycalc","name":"디데이 계산기","icon":"D","description":"오늘 기준 남은 일수와 지난 일수 계산","path":"tools/ddaycalc.html","keywords":["dday","countdown","date"],"category_key":"life","category_name":"일상도구"},{"slug":"bmicalc","name":"BMI 계산기","icon":"BMI","description":"키와 몸무게 기준 BMI 계산","path":"tools/bmicalc.html","keywords":["bmi","body","weight","health"],"category_key":"life","category_name":"일상도구"},{"slug":"memo","name":"메모장","icon":"✎","description":"브라우저에 자동 저장되는 간단 메모","path":"tools/memo.html","keywords":["memo","note","localstorage"],"category_key":"life","category_name":"일상도구"},{"slug":"trackinglinks","name":"택배조회","icon":"🚚","description":"택배사 선택 후 송장번호로 바로 배송조회","path":"tools/trackinglinks.html","keywords":["delivery","tracking","courier","택배"],"category_key":"life","category_name":"일상도구"},{"slug":"myip","name":"내 아이피 조회","icon":"IP","description":"현재 접속 기준 IP와 전달 헤더 확인","path":"tools/myip.html","keywords":["ip","my ip","address","network"],"category_key":"life","category_name":"일상도구"},{"slug":"addresscleaner","name":"우편번호/주소 정리","icon":"〒","description":"우편번호와 주소 텍스트 정리","path":"tools/addresscleaner.html","keywords":["address","zipcode","postal"],"category_key":"life","category_name":"일상도구"},{"slug":"addresseng","name":"주소 영문변환","icon":"EN","description":"국문 주소를 영문 표기 참고용으로 변환","path":"tools/addresseng.html","keywords":["address","english","romanization","juso"],"category_key":"life","category_name":"일상도구"},{"slug":"randompicker","name":"랜덤 추첨기","icon":"🎲","description":"항목 목록에서 무작위 추첨","path":"tools/randompicker.html","keywords":["random","picker","draw","name"],"category_key":"life","category_name":"일상도구"},{"slug":"lotto","name":"랜덤 로또 번호 생성","icon":"6/45","description":"중복 없는 로또 번호 세트 생성","path":"tools/lotto.html","keywords":["lotto","random","number","lottery"],"category_key":"life","category_name":"일상도구"},{"slug":"textcleaner","name":"텍스트 줄바꿈 정리기","icon":"¶","description":"공백, 빈 줄, 중복 줄 정리","path":"tools/textcleaner.html","keywords":["text","clean","newline","trim"],"category_key":"life","category_name":"일상도구"},{"slug":"spellcheck","name":"맞춤법 검사기","icon":"맞춤","description":"검사 결과를 바로 적용하는 내부 교정형 맞춤법 검사","path":"tools/spellcheck.html","keywords":["spell","grammar","proofread","맞춤법","교정"],"category_key":"life","category_name":"일상도구"},{"slug":"koreandict","name":"국어사전","icon":"사전","description":"국어사전 검색과 공식 사전 바로가기","path":"tools/koreandict.html","keywords":["dictionary","korean","word","뜻풀이","국어사전"],"category_key":"life","category_name":"일상도구"},{"slug":"textcompare","name":"텍스트 비교기","icon":"≠","description":"두 텍스트를 줄 단위로 비교","path":"tools/textcompare.html","keywords":["diff","compare","text"],"category_key":"life","category_name":"일상도구"},{"slug":"charcounter","name":"문자수/바이트 계산기","icon":"字","description":"글자수, 단어수, 바이트를 계산","path":"tools/charcounter.html","keywords":["text","count","byte","character"],"category_key":"life","category_name":"일상도구"},{"slug":"casetransform","name":"대소문자 변환기","icon":"Aa","description":"대문자, 소문자, 제목형으로 변환","path":"tools/casetransform.html","keywords":["uppercase","lowercase","titlecase"],"category_key":"life","category_name":"일상도구"},{"slug":"linesdedupe","name":"중복 줄 제거기","icon":"⊖","description":"텍스트 중복 줄 제거와 정렬","path":"tools/linesdedupe.html","keywords":["dedupe","unique","lines","sort"],"category_key":"life","category_name":"일상도구"},{"slug":"imageresizer","name":"이미지 리사이즈","icon":"🖼","description":"이미지 업로드 후 크기 조절 및 저장","path":"tools/imageresizer.html","keywords":["image","resize","jpg","png","webp"],"category_key":"life","category_name":"일상도구"},{"slug":"imagecompress","name":"이미지 압축","icon":"ZIP","description":"JPG/PNG/WebP 이미지 용량 줄이기","path":"tools/imagecompress.html","keywords":["image","compress","jpg","png","webp"],"category_key":"life","category_name":"일상도구"},{"slug":"webpconvert","name":"JPG/PNG ↔ WebP 변환","icon":"W","description":"이미지를 WebP 또는 PNG로 변환","path":"tools/webpconvert.html","keywords":["image","webp","png","jpg","convert"],"category_key":"life","category_name":"일상도구"},{"slug":"imagecrop","name":"이미지 크롭","icon":"✂","description":"이미지를 비율에 맞춰 잘라내기","path":"tools/imagecrop.html","keywords":["image","crop","ratio"],"category_key":"life","category_name":"일상도구"},{"slug":"imagetopdf","name":"JPG/PNG to PDF","icon":"PDF","description":"이미지를 PDF 파일로 묶어서 저장","path":"tools/imagetopdf.html","keywords":["image","pdf","jpg","png"],"category_key":"life","category_name":"일상도구"},{"slug":"pdfmerge","name":"PDF 병합","icon":"PDF+","description":"여러 PDF를 하나로 병합","path":"tools/pdfmerge.html","keywords":["pdf","merge","combine"],"category_key":"life","category_name":"일상도구"},{"slug":"pdfsplit","name":"PDF 분할","icon":"PDF/","description":"선택한 페이지 범위로 PDF 분할","path":"tools/pdfsplit.html","keywords":["pdf","split","pages"],"category_key":"life","category_name":"일상도구"},{"slug":"pdfdelete","name":"PDF 페이지 삭제","icon":"PDF-","description":"선택한 페이지를 제외한 PDF 저장","path":"tools/pdfdelete.html","keywords":["pdf","delete","remove","pages"],"category_key":"life","category_name":"일상도구"},{"slug":"pdfrotate","name":"PDF 회전","icon":"⟳PDF","description":"PDF 페이지를 90도 단위로 회전","path":"tools/pdfrotate.html","keywords":["pdf","rotate"],"category_key":"life","category_name":"일상도구"},{"slug":"qrreader","name":"QR 스캔 결과 읽기","icon":"QR","description":"QR 이미지를 읽어 텍스트 추출","path":"tools/qrreader.html","keywords":["qr","scan","decode","reader"],"category_key":"life","category_name":"일상도구"},{"slug":"numberformat","name":"숫자 포맷터","icon":"1,2","description":"숫자, 금액, 쉼표 형식 정리","path":"tools/numberformat.html","keywords":["number","comma","price","money"],"category_key":"life","category_name":"일상도구"},{"slug":"timecalc","name":"시간 계산기","icon":"⏱","description":"시작/종료/휴게시간 기준 총 시간 계산","path":"tools/timecalc.html","keywords":["time","hours","work","duration"],"category_key":"life","category_name":"일상도구"},{"slug":"filesizecalc","name":"파일 용량 계산기","icon":"MB","description":"KB, MB, GB 단위 환산","path":"tools/filesizecalc.html","keywords":["file","size","kb","mb","gb"],"category_key":"life","category_name":"일상도구"},{"slug":"salarycalc","name":"연봉 계산기","icon":"연봉","description":"연봉 기준 월 환산 금액 계산","path":"tools/salarycalc.html","keywords":["salary","annual","pay","year"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"monthlypaycalc","name":"월급 계산기","icon":"월급","description":"시급/일급 기준 월급과 총액 계산","path":"tools/monthlypaycalc.html","keywords":["monthly","wage","hourly","salary"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"retirementcalc","name":"퇴직금 계산기","icon":"퇴직","description":"평균임금 기준 예상 퇴직금 계산","path":"tools/retirementcalc.html","keywords":["retirement","severance","퇴직금","average"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"overtimecalc","name":"야근/추가수당 계산기","icon":"+수당","description":"연장, 야간, 휴일 수당 계산","path":"tools/overtimecalc.html","keywords":["overtime","night","holiday","allowance"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"margincalc","name":"마진 계산기","icon":"마진","description":"생산, 판매, 정산 기준 손익과 분기점 계산","path":"tools/margincalc.html","keywords":["margin","profit","break-even","settlement"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"discountcalc","name":"할인율 계산기","icon":"할인","description":"정가, 할인율, 판매가 계산","path":"tools/discountcalc.html","keywords":["discount","sale","percent","price"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"inventorycalc","name":"재고 입출고 계산기","icon":"재고","description":"입고, 출고, 현재고 계산","path":"tools/inventorycalc.html","keywords":["inventory","stock","in","out"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"bizregcheck","name":"사업자등록번호 검사기","icon":"사업","description":"사업자등록번호 형식과 체크섬 검사","path":"tools/bizregcheck.html","keywords":["business","registration","사업자등록번호","검사"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"rrncheck","name":"주민등록번호 마스킹/검증기","icon":"주민","description":"주민등록번호 마스킹과 체크숫자 검증","path":"tools/rrncheck.html","keywords":["rrn","resident","주민등록번호","mask"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"receiptcheck","name":"영수증 합계 검산기","icon":"합계","description":"영수증 항목을 합산하고 차이를 확인","path":"tools/receiptcheck.html","keywords":["receipt","sum","total","검산"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"timesheetcalc","name":"근무표 자동 시간 합산기","icon":"근무","description":"근무표 행별 시간과 총 시간을 자동 합산","path":"tools/timesheetcalc.html","keywords":["timesheet","work","hours","sum"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"imagebatchrename","name":"이미지 일괄 파일명 + 순번 부여기","icon":"IMG","description":"이미지 파일명을 일괄 정리하고 순번 ZIP 저장","path":"tools/imagebatchrename.html","keywords":["image","rename","batch","zip"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"barcodebulk","name":"품번 바코드 이미지 일괄 생성 저장","icon":"▥","description":"여러 품번을 바코드 PNG로 묶음 생성","path":"tools/barcodebulk.html","keywords":["barcode","bulk","zip","품번"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"qrbulk","name":"QR 코드 이미지 일괄 생성 저장","icon":"▣","description":"여러 값으로 QR 이미지 ZIP 생성","path":"tools/qrbulk.html","keywords":["qr","bulk","zip","qrcode"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"barcode","name":"바코드 생성기","icon":"|||","description":"여러 바코드 형식 생성과 PNG 저장","path":"tools/barcode.html","keywords":["barcode","code128","ean","upc"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"qrcode","name":"QR 코드 생성기","icon":"▣","description":"단일 QR 코드 생성과 PNG 저장","path":"tools/qrcode.html","keywords":["qrcode","qr","png"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"ordercleaner","name":"발주서 텍스트 정리","icon":"🧾","description":"발주서 텍스트 줄 정리와 구분자 정규화","path":"tools/ordercleaner.html","keywords":["order","clean","purchase","text"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"inventorysplitter","name":"재고코드 분리기","icon":"≡","description":"재고코드를 접두/숫자/접미로 분리","path":"tools/inventorysplitter.html","keywords":["inventory","sku","split","code"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"optioncleaner","name":"옵션명 정리기","icon":"옵션","description":"옵션 문구 정리와 중복 제거","path":"tools/optioncleaner.html","keywords":["option","clean","variant","name"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"optioncombiner","name":"옵션 조합 생성기","icon":"조합","description":"색상, 사이즈 등 조합 목록 생성","path":"tools/optioncombiner.html","keywords":["option","combination","variant","sku"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"deliverymapping","name":"택배 일괄폼 생성기","icon":"택배","description":"주문 엑셀을 묶음 배송 기준으로 정리하고 택배 일괄폼 XLSX로 변환","path":"tools/deliverymapping.html","keywords":["delivery","parcel","excel","batch","xlsx","택배","일괄폼"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"trackingnumbercleaner","name":"송장번호 정리기","icon":"송장","description":"숫자만 추출, 중복 제거, 줄 정리","path":"tools/trackingnumbercleaner.html","keywords":["tracking","invoice","number","clean"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"sizechart","name":"사이즈표 생성기","icon":"SIZE","description":"사이즈표를 표 형태로 빠르게 생성","path":"tools/sizechart.html","keywords":["size","chart","table","wear"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"itemcoderule","name":"품목코드 규칙 생성기","icon":"SKU","description":"코드 규칙과 예시 품목코드 생성","path":"tools/itemcoderule.html","keywords":["itemcode","sku","rule","generator"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"csvtsv","name":"CSV/TSV 변환기","icon":"CSV","description":"CSV와 TSV 텍스트 상호 변환","path":"tools/csvtsv.html","keywords":["csv","tsv","convert"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"filenamecleaner","name":"파일명 일괄 정리기","icon":"FILE","description":"금지문자 제거와 파일명 정리","path":"tools/filenamecleaner.html","keywords":["filename","batch","clean"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"textreplace","name":"문자열 일괄 치환기","icon":"TXT","description":"여러 줄 문자열 일괄 치환","path":"tools/textreplace.html","keywords":["replace","batch","string"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"vatcalc","name":"부가세 계산기","icon":"VAT","description":"공급가, 합계, 부가세를 빠르게 계산","path":"tools/vatcalc.html","keywords":["vat","tax","price","부가세"],"category_key":"work","category_name":"실무/업무도구"},{"slug":"percentcalc","name":"비율 계산기","icon":"%","description":"증감률, 할인율, 비중 계산","path":"tools/percentcalc.html","keywords":["percent","ratio","discount","rate"],"category_key":"work","category_name":"실무/업무도구"}]};
+window.WOOLTOOL = window.WOONIVERSE_TOOLS;
+</script>
+<script src="../assets/js/common.js"></script>
+</body>
+</html>

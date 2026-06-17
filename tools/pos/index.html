@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WOONIVERSE TOOLS POS</title>
+  <meta name="description" content="DB 없이 localStorage로 운영하는 WOONIVERSE TOOLS 간이 POS / 결제 / 현금시재 정산 도구">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">WOONIVERSE TOOLS</p>
+      <h1>Local POS</h1>
+      <p class="subcopy">DB 없이 브라우저 localStorage에 상품·결제·현금시재를 저장합니다.</p>
+    </div>
+    <div class="header-actions">
+      <span id="storageStatus" class="pill">LOCAL</span>
+      <button type="button" class="btn ghost" id="backupBtn">백업 다운로드</button>
+    </div>
+  </header>
+
+  <nav class="tab-nav" aria-label="POS 메뉴">
+    <button type="button" class="tab-btn active" data-tab="pos">판매</button>
+    <button type="button" class="tab-btn" data-tab="products">상품관리</button>
+    <button type="button" class="tab-btn" data-tab="sales">결제내역</button>
+    <button type="button" class="tab-btn" data-tab="cash">현금시재</button>
+    <button type="button" class="tab-btn" data-tab="data">데이터</button>
+  </nav>
+
+  <main class="app-main">
+    <section class="tab-panel active" id="tab-pos">
+      <div class="pos-layout">
+        <aside class="panel scan-panel">
+          <div class="panel-head">
+            <div>
+              <h2>바코드 / 상품 선택</h2>
+              <p>스캐너 입력 후 Enter, 또는 상품 버튼 클릭.</p>
+            </div>
+            <span class="badge">NO LOGIN</span>
+          </div>
+
+          <label class="field-label" for="barcodeInput">바코드</label>
+          <div class="scan-row">
+            <input id="barcodeInput" class="input" type="text" placeholder="바코드 스캔 또는 직접 입력" autocomplete="off" autofocus>
+            <button type="button" class="btn primary" id="addBarcodeBtn">추가</button>
+          </div>
+          <div id="scanMessage" class="hint">상품을 먼저 등록하면 스캔/클릭 판매가 가능합니다.</div>
+
+          <div class="camera-box">
+            <div class="camera-top">
+              <div>
+                <strong>카메라 바코드 스캔</strong>
+                <small>HTTPS 환경에서 정상 작동합니다.</small>
+              </div>
+              <span class="badge soft">BACKUP</span>
+            </div>
+            <div class="camera-actions">
+              <button type="button" class="btn" id="cameraStartBtn">스캔 시작</button>
+              <button type="button" class="btn" id="cameraStopBtn" disabled>스캔 중지</button>
+            </div>
+            <div id="cameraReader" class="camera-reader camera-placeholder">
+              <span>카메라 스캔 대기 중</span>
+              <small>스캔 시작 시 이 영역 안에서만 카메라가 표시됩니다.</small>
+            </div>
+            <div id="cameraStatus" class="hint">카메라 권한이 막히면 일반 바코드 입력을 사용하세요.</div>
+          </div>
+        </aside>
+
+        <section class="panel product-pick-panel">
+          <div class="panel-head">
+            <div>
+              <h2>등록 품목</h2>
+              <p>검색 후 누르면 장바구니에 바로 담깁니다.</p>
+            </div>
+            <input id="quickSearch" class="input compact" type="search" placeholder="상품 검색">
+          </div>
+          <div id="quickProductGrid" class="quick-grid"></div>
+        </section>
+
+        <section class="panel checkout-panel">
+          <div class="total-card">
+            <div>
+              <span>총 결제 금액</span>
+              <em>장바구니 수량 <b id="summaryQty">0개</b></em>
+            </div>
+            <strong id="totalAmount">0원</strong>
+          </div>
+
+          <div class="cart-wrap">
+            <div class="panel-head slim">
+              <h2>장바구니</h2>
+              <span id="cartCount" class="badge soft">0개</span>
+            </div>
+            <div class="table-wrap cart-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>상품명</th>
+                    <th>단가</th>
+                    <th>수량</th>
+                    <th>소계</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="cartBody">
+                  <tr><td colspan="5" class="empty">장바구니가 비어 있습니다.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="checkout-box">
+            <label class="field-label" for="paymentMethod">결제수단</label>
+            <select id="paymentMethod" class="input">
+              <option value="card">카드</option>
+              <option value="cash">현금</option>
+              <option value="transfer">계좌이체</option>
+              <option value="simplepay">간편결제</option>
+              <option value="other">기타</option>
+            </select>
+
+            <div id="cashReceiveBox" class="cash-receive hidden">
+              <label class="field-label" for="cashReceived">받은 현금</label>
+              <input id="cashReceived" class="input" type="number" min="0" step="1" placeholder="미입력 시 결제금액과 동일 처리">
+              <div class="change-line">거스름돈 <strong id="cashChange">0원</strong></div>
+            </div>
+
+            <label class="field-label" for="saleMemo">메모</label>
+            <input id="saleMemo" class="input" type="text" placeholder="선택 입력">
+
+            <div class="checkout-actions">
+              <button type="button" class="btn" id="clearCartBtn">비우기</button>
+              <button type="button" class="btn danger big" id="checkoutBtn">결제 저장</button>
+            </div>
+            <div id="checkoutResult" class="result hidden"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tab-products">
+      <div class="grid-2">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 id="productFormTitle">상품 등록</h2>
+              <p>상품 데이터도 전부 localStorage에 저장됩니다.</p>
+            </div>
+          </div>
+          <form id="productForm" class="form-stack">
+            <input type="hidden" id="productId">
+            <label class="field-label" for="productBarcode">바코드</label>
+            <input id="productBarcode" class="input" required placeholder="예: 880000000001">
+            <label class="field-label" for="productName">상품명</label>
+            <input id="productName" class="input" required placeholder="예: 사인볼">
+            <label class="field-label" for="productPrice">판매금액</label>
+            <input id="productPrice" class="input" type="number" min="0" step="1" required placeholder="예: 15000">
+            <label class="field-label" for="productStock">재고수량</label>
+            <input id="productStock" class="input" type="number" step="1" placeholder="비워두면 재고 차감 없음">
+            <label class="check-row">
+              <input id="productActive" type="checkbox" checked>
+              판매 활성화
+            </label>
+            <div class="form-actions">
+              <button class="btn primary" type="submit">저장</button>
+              <button class="btn" type="button" id="productResetBtn">새 상품</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>상품 목록</h2>
+              <p>삭제는 복구되지 않습니다. 인간은 늘 삭제 버튼을 너무 쉽게 누릅니다.</p>
+            </div>
+            <input id="productSearch" class="input compact" type="search" placeholder="바코드/상품명">
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>상태</th>
+                  <th>바코드</th>
+                  <th>상품명</th>
+                  <th>금액</th>
+                  <th>재고</th>
+                  <th>관리</th>
+                </tr>
+              </thead>
+              <tbody id="productListBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tab-sales">
+      <section class="panel">
+        <div class="panel-head sales-filter-head">
+          <div>
+            <h2>결제내역 / 정산</h2>
+            <p>반품 처리 시 재고가 복구되고 현금시재 계산에도 반영됩니다.</p>
+          </div>
+          <div class="filter-row">
+            <input id="salesFrom" class="input compact" type="date">
+            <input id="salesTo" class="input compact" type="date">
+            <select id="salesMethod" class="input compact">
+              <option value="all">전체수단</option>
+              <option value="card">카드</option>
+              <option value="cash">현금</option>
+              <option value="transfer">계좌이체</option>
+              <option value="simplepay">간편결제</option>
+              <option value="other">기타</option>
+            </select>
+            <select id="salesStatus" class="input compact">
+              <option value="all">전체상태</option>
+              <option value="normal">정상</option>
+              <option value="refunded">반품</option>
+            </select>
+            <button type="button" class="btn" id="salesCsvBtn">CSV 다운로드</button>
+          </div>
+        </div>
+        <div id="salesSummary" class="summary-cards"></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>상태</th>
+                <th>결제번호</th>
+                <th>일시</th>
+                <th>결제수단</th>
+                <th>수량</th>
+                <th>금액</th>
+                <th>메모</th>
+                <th>관리</th>
+              </tr>
+            </thead>
+            <tbody id="salesListBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <section class="tab-panel" id="tab-cash">
+      <div class="cash-layout">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>현금 시재 입력</h2>
+              <p>시작시재와 마감시재를 저장하면 당일 차액을 계산합니다.</p>
+            </div>
+            <input id="cashDate" class="input compact" type="date">
+          </div>
+          <div class="form-stack">
+            <label class="field-label" for="startCash">시작시재</label>
+            <input id="startCash" class="input" type="number" min="0" step="1" placeholder="예: 100000">
+            <label class="field-label" for="cashIn">중간 입금 / 보충</label>
+            <input id="cashIn" class="input" type="number" min="0" step="1" placeholder="없으면 0">
+            <label class="field-label" for="cashOut">중간 출금 / 회수</label>
+            <input id="cashOut" class="input" type="number" min="0" step="1" placeholder="없으면 0">
+            <label class="field-label" for="closingCash">마감시재</label>
+            <input id="closingCash" class="input" type="number" min="0" step="1" placeholder="영업 종료 후 실제 현금">
+            <label class="field-label" for="cashNote">메모</label>
+            <input id="cashNote" class="input" type="text" placeholder="예: 만원권 1장 회수">
+            <button type="button" class="btn primary" id="saveCashShiftBtn">시재 저장</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>현금 정산 계산</h2>
+              <p>예상마감 = 시작시재 + 현금판매 - 현금환불 + 입금 - 출금</p>
+            </div>
+          </div>
+          <div id="cashSummary" class="cash-summary"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tab-data">
+      <div class="grid-2">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>상품 CSV 가져오기</h2>
+              <p>형식: barcode,name,price,stock_qty,is_active</p>
+            </div>
+          </div>
+          <textarea id="productCsvInput" class="textarea" rows="8" placeholder="barcode,name,price,stock_qty,is_active&#10;880000000001,샘플 상품 A,15000,100,1"></textarea>
+          <div class="form-actions">
+            <button type="button" class="btn primary" id="importProductsBtn">상품 가져오기</button>
+            <button type="button" class="btn" id="exportProductsBtn">상품 CSV 다운로드</button>
+          </div>
+          <div id="importResult" class="result hidden"></div>
+        </section>
+
+        <section class="panel danger-zone">
+          <div class="panel-head">
+            <div>
+              <h2>백업 / 복원 / 초기화</h2>
+              <p>localStorage는 같은 브라우저에만 남습니다. 다른 PC로 옮기려면 백업이 필수입니다.</p>
+            </div>
+          </div>
+          <label class="field-label" for="backupFile">백업 JSON 복원</label>
+          <input id="backupFile" class="input" type="file" accept="application/json,.json">
+          <div class="form-actions">
+            <button type="button" class="btn" id="restoreBtn">백업 복원</button>
+            <button type="button" class="btn danger" id="resetAllBtn">전체 초기화</button>
+          </div>
+          <div class="note-box">
+            파일을 서버에 업로드하지 않습니다. 브라우저 안에서만 읽습니다. 그래도 백업 없이 초기화 누르면 끝입니다. 기술이 아니라 운명의 문제입니다.
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
